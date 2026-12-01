@@ -6,6 +6,8 @@
 <title>UTACTIC for Partners — Dealers and Government Sales in Europe</title>
 <meta name="description" content="Become a UTACTIC dealer or request a quote for government and institutional orders. Ukrainian tactical gear, developed, manufactured and tested in combat conditions.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="uk" href="uk/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
@@ -42,6 +44,11 @@ p{margin:0}
 .topbar{background:var(--ink);color:#d2d2d2;font-size:14px}
 .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
 .topbar a{text-decoration:none}
+.tb-right{display:flex;gap:24px;align-items:center}
+.lang{display:flex;gap:2px}
+.lang a{padding:2px 7px;color:#d2d2d2}
+.lang a[aria-current]{background:var(--white);color:var(--ink);font-weight:600}
+.lang a:not([aria-current]):hover{color:var(--white);text-decoration:underline}
 .topbar a:hover{color:var(--white)}
 .header{background:var(--olive);color:var(--white)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
@@ -180,7 +187,7 @@ footer div > div{margin-bottom:6px}
   .topbar .hide-s{display:none}
   .hero .wrap{padding-top:32px;padding-bottom:48px}
   .switch{display:flex;margin-bottom:36px}
-  .switch button{flex:1;padding:14px 10px}
+  .switch button{flex:1;padding:14px 8px;font-size:14px}
   section.block{padding:60px 0}
   .facts,.who,.steps,.ladder,.config ul{grid-template-columns:1fr}
   .facts > div,.facts > div + div{padding-left:0;border-left:0}
@@ -200,7 +207,7 @@ footer div > div{margin-bottom:6px}
 <div class="topbar">
   <div class="wrap">
     <span>Wholesale and corporate orders: <a href="tel:+380688631570">+38 068 863 15 70</a></span>
-    <a class="hide-s" href="mailto:info@utactic.com">info@utactic.com</a>
+    <div class="tb-right"><a class="hide-s" href="mailto:info@utactic.com">info@utactic.com</a><span class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="uk/index.html" lang="uk" hreflang="uk">UA</a></span></div>
   </div>
 </div>
 
@@ -534,6 +541,10 @@ document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click'
   show(el.dataset.go);
   if (el.closest('nav, footer')) document.querySelector('.hero').scrollIntoView();
 }));
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  const k = tabs.find(t => t.getAttribute('aria-selected') === 'true').dataset.go;
+  a.href = a.getAttribute('href').split('#')[0] + '#' + k;
+}));
 document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
@@ -563,7 +574,7 @@ document.querySelectorAll('form[data-form]').forEach(form => {
       return;
     }
     const fd = new FormData(form);
-    const data = { form: form.dataset.form, page: location.href, sent_at: new Date().toISOString() };
+    const data = { form: form.dataset.form, language: document.documentElement.lang, page: location.href, sent_at: new Date().toISOString() };
     for (const [k, v] of fd.entries()) data[k] = data[k] && k === 'directions' ? data[k] + ', ' + v : v;
     const btn = form.querySelector('button[type="submit"]');
     if (FORM_ENDPOINT) {

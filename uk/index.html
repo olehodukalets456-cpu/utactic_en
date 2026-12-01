@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTACTIC для партнерів — дилери і державні закупівлі в Європі</title>
+<meta name="description" content="Станьте дилером UTACTIC або запросіть пропозицію для державних та інституційних замовлень. Українське тактичне спорядження власної розробки й виробництва, випробуване в бойових умовах.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="uk" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1d1d;
+  --olive:#3a3e32;
+  --olive-deep:#2b3022;
+  --field:#6c6f5d;
+  --stone:#f4f4f2;
+  --line:#d9d9d4;
+  --muted:#5c5e55;
+  --signal:#78b520;
+  --white:#fff;
+  --display:'Unbounded',sans-serif;
+  --text:'Exo 2',sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(34px,5.2vw,64px);line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.15;text-transform:uppercase}
+h3{font-family:var(--text);font-size:20px;font-weight:700;line-height:1.3}
+p{margin:0}
+.lead{font-size:20px;line-height:1.5;max-width:34em}
+
+/* top bar + header, same order as utactic.com */
+.topbar{background:var(--ink);color:#d2d2d2;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
+.topbar a{text-decoration:none}
+.tb-right{display:flex;gap:24px;align-items:center}
+.lang{display:flex;gap:2px}
+.lang a{padding:2px 7px;color:#d2d2d2}
+.lang a[aria-current]{background:var(--white);color:var(--ink);font-weight:600}
+.lang a:not([aria-current]):hover{color:var(--white);text-decoration:underline}
+.topbar a:hover{color:var(--white)}
+.header{background:var(--olive);color:var(--white)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
+.header .logo img{height:30px;width:auto}
+.header nav{display:flex;gap:28px;font-size:16px}
+.header nav a{text-decoration:none;opacity:.9}
+.header nav a:hover{opacity:1;color:var(--white);text-decoration:underline;text-underline-offset:5px}
+
+/* hero with the audience switch */
+.hero{position:relative;color:var(--white);background:var(--olive-deep);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,29,29,.92) 0%,rgba(29,29,29,.72) 45%,rgba(29,29,29,.25) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px}
+.switch{display:inline-flex;margin-bottom:56px;border:2px solid var(--white)}
+.switch button{font-family:var(--display);font-weight:700;font-size:clamp(15px,1.8vw,22px);letter-spacing:.04em;text-transform:uppercase;padding:16px 30px;border:0;background:transparent;color:var(--white);cursor:pointer}
+.switch button[aria-selected="true"]{background:var(--white);color:var(--ink)}
+.switch button:not([aria-selected="true"]):hover{background:rgba(255,255,255,.12)}
+.hero h1{max-width:13em;margin-bottom:22px}
+.hero .lead{color:#e6e6e0;margin-bottom:36px}
+.btn{display:inline-block;font-family:var(--text);font-weight:600;font-size:16px;padding:15px 30px;background:var(--field);color:var(--white);border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--olive)}
+.btn-light{background:var(--white);color:var(--ink)}
+.btn-light:hover{background:#e7e7e1}
+
+/* panels */
+[role="tabpanel"][hidden]{display:none}
+section.block{padding:88px 0}
+section.block.stone{background:var(--stone)}
+section.block.dark{background:var(--olive);color:var(--white)}
+.head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:48px}
+.head p{color:var(--muted);max-width:36em}
+.dark .head p{color:#d8d9d0}
+
+/* why: four facts in a row, separated by rules */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.facts > div{padding:26px 28px 0 0}
+.facts > div + div{padding-left:28px;border-left:1px solid var(--line)}
+.facts h3{margin-bottom:10px}
+.facts p{color:var(--muted);font-size:16px}
+
+/* who: plain list in columns */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.who li{list-style:none;padding:18px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:18px}
+.who{padding:0;margin:0;column-gap:32px}
+
+/* range strip with real product photos */
+.range{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:40px}
+.range figure{margin:0;position:relative}
+.range img{aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.range figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-weight:600;font-size:15px;color:var(--white);background:linear-gradient(transparent,rgba(29,29,29,.85))}
+
+/* steps: real sequences only */
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);counter-reset:s;margin:0;padding:0}
+.steps li{list-style:none;position:relative;padding:22px 24px 0 0;border-top:2px solid rgba(255,255,255,.35)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--display);font-weight:700;font-size:15px;display:block;margin-bottom:14px;color:var(--white)}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:16px;color:#d8d9d0}
+
+/* ladder for gov "what we can provide" */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:end}
+.ladder > div{background:var(--stone);padding:24px 22px;border-top:4px solid var(--field)}
+.ladder > div:nth-child(1){min-height:200px}
+.ladder > div:nth-child(2){min-height:240px}
+.ladder > div:nth-child(3){min-height:280px}
+.ladder > div:nth-child(4){min-height:320px;background:var(--olive);color:var(--white);border-top-color:var(--white)}
+.ladder h3{margin-bottom:10px}
+.ladder p{font-size:16px;color:var(--muted)}
+.ladder > div:nth-child(4) p{color:#d8d9d0}
+.ladder .lvl{font-size:14px;color:var(--muted);margin-bottom:28px;display:block}
+.ladder > div:nth-child(4) .lvl{color:#d8d9d0}
+
+.config{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.config ul{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.config li{list-style:none;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:18px}
+.config li:nth-child(odd){padding-right:20px}
+.config .note{margin-top:22px;color:var(--muted);font-size:16px}
+
+/* markets */
+.markets{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.markets p{color:var(--muted)}
+.markets p + p{margin-top:14px}
+
+/* form */
+.form-wrap{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start}
+.form-side p{color:var(--muted);margin-top:16px}
+.contact{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;font-size:16px}
+.contact a{text-decoration:none;font-weight:600}
+.contact a:hover{text-decoration:underline}
+.contact div + div{margin-top:8px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label,.legend{font-weight:600;font-size:15px}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid #b9bbb2;border-radius:0;padding:13px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+fieldset{border:0;padding:0;margin:0}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin-top:9px}
+.checks label{display:flex;gap:9px;align-items:center;font-weight:400;font-size:16px;cursor:pointer}
+.checks input{width:18px;height:18px;padding:0;accent-color:var(--olive)}
+.consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--muted)}
+.consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--olive)}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.status{font-size:16px}
+.status.ok{color:var(--olive);font-weight:600}
+.status.err{color:#a3261b;font-weight:600}
+input:user-invalid,select:user-invalid{border-color:#a3261b}
+
+/* footer */
+footer{background:var(--ink);color:#d2d2d2;padding:56px 0 40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:4fr 3fr 3fr 2fr;gap:32px}
+footer img{height:26px;width:auto;margin-bottom:16px}
+footer h4{font-family:var(--text);color:var(--white);font-size:16px;margin:0 0 12px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--white);text-decoration:underline}
+footer .small{margin-top:40px;padding-top:20px;border-top:1px solid #333;font-size:13px;color:#8e8e8e}
+footer div > div{margin-bottom:6px}
+
+@media (max-width:980px){
+  .head,.config,.markets,.form-wrap{grid-template-columns:1fr;gap:24px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts > div:nth-child(3){padding-left:0;border-left:0}
+  .facts > div{padding-bottom:26px}
+  .who{grid-template-columns:1fr 1fr}
+  .range{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .ladder{grid-template-columns:1fr 1fr}
+  .ladder > div{min-height:0 !important}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .header nav{display:none}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .topbar .hide-s{display:none}
+  .hero .wrap{padding-top:32px;padding-bottom:48px}
+  .switch{display:flex;margin-bottom:36px}
+  .switch button{flex:1;padding:14px 8px;font-size:14px}
+  section.block{padding:60px 0}
+  .facts,.who,.steps,.ladder,.config ul{grid-template-columns:1fr}
+  .facts > div,.facts > div + div{padding-left:0;border-left:0}
+  .range{grid-template-columns:1fr 1fr}
+  form{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+  .lead{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Оптові та корпоративні замовлення: <a href="tel:+380688631570">+38 068 863 15 70</a></span>
+    <div class="tb-right"><a class="hide-s" href="mailto:info@utactic.com">info@utactic.com</a><span class="lang" aria-label="Мова"><a href="../index.html" lang="en" hreflang="en">EN</a><a href="index.html" lang="uk" aria-current="page">UA</a></span></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="https://utactic.com/" aria-label="Інтернет-магазин UTACTIC"><img src="../assets/logo-white.svg" alt="UTACTIC" width="155" height="30"></a>
+    <nav aria-label="Головне меню">
+      <a href="#dealers" data-go="dealers">Дилерам</a>
+      <a href="#gov" data-go="gov">Держзамовникам</a>
+      <a href="https://utactic.com/">Інтернет-магазин</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Тип співпраці">
+  <img class="hero-img on" src="../assets/img/mainbanner_01.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="switch" role="tablist" aria-label="Оберіть, хто ви">
+      <button role="tab" id="tab-dealers" aria-controls="panel-dealers" aria-selected="true" data-go="dealers">Дилери</button>
+      <button role="tab" id="tab-gov" aria-controls="panel-gov" aria-selected="false" tabindex="-1" data-go="gov">Держсектор</button>
+    </div>
+    <div data-hero="dealers">
+      <h1>Станьте дилером UTACTIC</h1>
+      <p class="lead">Партнерство для тактичних магазинів, продавців спорядження і дистриб’юторів по всій Європі. Українське спорядження власної розробки й виробництва, випробуване в бойових умовах.</p>
+      <a class="btn btn-light" href="#apply-dealers">Подати заявку дилера</a>
+    </div>
+    <div data-hero="gov" hidden>
+      <h1>Державні та інституційні закупівлі</h1>
+      <p class="lead">Спорядження для організацій і підрозділів: від серійного виробництва до розробки під ваші вимоги.</p>
+      <a class="btn btn-light" href="#apply-gov">Запросити пропозицію</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DEALERS ======================= -->
+<main>
+<div role="tabpanel" id="panel-dealers" aria-labelledby="tab-dealers">
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <h2>Чому UTACTIC</h2>
+        <p>Український виробник тактичного спорядження та одягу з власною розробкою, інженерією, дизайном і виробництвом.</p>
+      </div>
+      <div class="facts">
+        <div><h3>Перевірено в бою</h3><p>Кожен виріб проходить обов’язкове тестування в зоні бойових дій, перш ніж потрапити в каталог.</p></div>
+        <div><h3>Власне виробництво</h3><p>Розробляємо, конструюємо й виготовляємо в Україні, тому контролюємо матеріали, якість і строки.</p></div>
+        <div><h3>Повний асортимент</h3><p>Одяг, підсумки, бронезахист, медицина, ремені й розвантаження, рюкзаки, снайперське спорядження і спорядження для дронів.</p></div>
+        <div><h3>Підтримка партнерів</h3><p>Персональний менеджер, фото й описи товарів для вашого магазину.</p></div>
+      </div>
+      <div class="range" aria-label="Асортимент">
+        <figure><img src="../assets/img/odjag.webp" alt="Тактичний одяг UTACTIC у полі" loading="lazy"><figcaption>Одяг</figcaption></figure>
+        <figure><img src="../assets/img/pidsumky.webp" alt="Медичний підсумок UTACTIC" loading="lazy"><figcaption>Підсумки</figcaption></figure>
+        <figure><img src="../assets/img/bronezahyst.webp" alt="Бронезахист і кавер на шолом UTACTIC" loading="lazy"><figcaption>Бронезахист</figcaption></figure>
+        <figure><img src="../assets/img/med.webp" alt="Медичний рюкзак UTACTIC" loading="lazy"><figcaption>Медицина</figcaption></figure>
+        <figure><img src="../assets/img/rukzaky.webp" alt="Рюкзак UTACTIC" loading="lazy"><figcaption>Рюкзаки і сумки</figcaption></figure>
+        <figure><img src="../assets/img/dronu.webp" alt="Сумка UTACTIC для FPV-дрона" loading="lazy"><figcaption>Для дронів</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block stone">
+    <div class="wrap">
+      <div class="head">
+        <h2>З ким працюємо</h2>
+        <p>Компанії, які продають професійне спорядження своїм клієнтам. Розкажіть, як і де ви продаєте, і ми знайдемо формат співпраці.</p>
+      </div>
+      <ul class="who">
+        <li>Тактичні магазини</li>
+        <li>Магазини спорядження й аутдору</li>
+        <li>Дистриб’ютори</li>
+        <li>Спеціалізовані постачальники</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block dark">
+    <div class="wrap">
+      <div class="head">
+        <h2>Як це працює</h2>
+        <p>Ми розглядаємо кожну заявку окремо й відповідаємо електронною поштою.</p>
+      </div>
+      <ol class="steps" style="--n:4">
+        <li><h3>Заявка</h3><p>Заповніть форму нижче: дані компанії й товари, які вас цікавлять.</p></li>
+        <li><h3>Розгляд</h3><p>Перевіряємо ваш ринок, канали продажу і чи є у вашій країні ексклюзивний партнер.</p></li>
+        <li><h3>Умови й запуск</h3><p>Погоджуємо ціни, обсяги й доставку, надсилаємо контент товарів для вашого магазину.</p></li>
+        <li><h3>Початок роботи</h3><p>Ви робите перше замовлення й отримуєте персонального менеджера.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap markets">
+      <h2>Один партнер на ринок</h2>
+      <div>
+        <p>У деяких країнах ми працюємо з ексклюзивним представником, а в деяких із партнерами лише в одному напрямку, наприклад тільки зі спорядженням для дронів.</p>
+        <p>Якщо у вашій країні вже є партнер, ми скажемо про це й з’єднаємо вас із ним. Якщо вас цікавить лише один напрямок, позначте його у формі.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block stone" id="apply-dealers">
+    <div class="wrap form-wrap">
+      <div class="form-side">
+        <h2>Заявка дилера</h2>
+        <p>Розкажіть про свій бізнес і товари, які хочете продавати. Ми розглядаємо кожну заявку й відповідаємо електронною поштою.</p>
+        <div class="contact">
+          <div>Оптові та корпоративні замовлення<br><a href="tel:+380688631570">+38 068 863 15 70</a></div>
+          <div><a href="mailto:info@utactic.com">info@utactic.com</a></div>
+        </div>
+      </div>
+      <form data-form="Dealer application" novalidate>
+        <div class="field"><label for="d-company">Назва компанії</label><input id="d-company" name="company" required autocomplete="organization"></div>
+        <div class="field"><label for="d-country">Країна</label><input id="d-country" name="country" required autocomplete="country-name"></div>
+        <div class="field"><label for="d-site">Сайт або соцмережі</label><input id="d-site" name="website" required placeholder="https://"></div>
+        <div class="field"><label for="d-type">Тип бізнесу</label>
+          <select id="d-type" name="business_type" required>
+            <option value="">Оберіть варіант</option>
+            <option value="Tactical store">Тактичний магазин</option>
+            <option value="Outdoor or gear retailer">Магазин спорядження чи аутдору</option>
+            <option value="Distributor">Дистриб’ютор</option>
+            <option value="Specialised supplier">Спеціалізований постачальник</option>
+            <option value="Online store only">Тільки інтернет-магазин</option>
+            <option value="Other">Інше</option>
+          </select></div>
+        <div class="field"><label for="d-markets">Країни, де ви продаєте</label><input id="d-markets" name="markets" required placeholder="Наприклад: Німеччина, Австрія"></div>
+        <div class="field"><label for="d-brands">Бренди, які ви вже продаєте <span class="opt">(необов’язково)</span></label><input id="d-brands" name="current_brands"></div>
+        <div class="field full"><label for="d-volume">Орієнтовний обсяг закупівель на рік</label>
+          <select id="d-volume" name="volume" required>
+            <option value="">Оберіть діапазон</option>
+            <option value="Up to €10,000">До 10 000 €</option>
+            <option value="€10,000–50,000">10 000–50 000 €</option>
+            <option value="€50,000–150,000">50 000–150 000 €</option>
+            <option value="More than €150,000">Понад 150 000 €</option>
+            <option value="Not sure yet">Поки не знаю</option>
+          </select></div>
+        <fieldset class="field full">
+          <legend class="legend">Напрямки, які вас цікавлять</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="directions" value="Full range"> Увесь асортимент</label>
+            <label><input type="checkbox" name="directions" value="Apparel"> Одяг</label>
+            <label><input type="checkbox" name="directions" value="Pouches"> Підсумки</label>
+            <label><input type="checkbox" name="directions" value="Body armor"> Бронезахист</label>
+            <label><input type="checkbox" name="directions" value="Medical"> Медицина</label>
+            <label><input type="checkbox" name="directions" value="Belts and load bearing"> Ремені й розвантаження</label>
+            <label><input type="checkbox" name="directions" value="Backpacks and bags"> Рюкзаки і сумки</label>
+            <label><input type="checkbox" name="directions" value="Drone equipment"> Спорядження для дронів</label>
+            <label><input type="checkbox" name="directions" value="Sniping"> Снайперське спорядження</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="d-name">Ваше ім’я</label><input id="d-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="d-role">Посада <span class="opt">(необов’язково)</span></label><input id="d-role" name="position" autocomplete="organization-title"></div>
+        <div class="field"><label for="d-email">Електронна пошта</label><input id="d-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="d-phone">Телефон або WhatsApp</label><input id="d-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field full"><label for="d-msg">Що ще нам варто знати <span class="opt">(необов’язково)</span></label><textarea id="d-msg" name="message"></textarea></div>
+        <label class="consent"><input type="checkbox" name="consent" required> Я погоджуюся, що UTACTIC зберігатиме ці дані, щоб опрацювати мою заявку і зв’язатися зі мною щодо неї.</label>
+        <div class="submit-row"><button class="btn" type="submit">Надіслати заявку</button><p class="status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= GOV ======================= -->
+<div role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <h2>З ким працюємо</h2>
+        <p>Ексклюзивні замовлення для державних структур і організацій, які екіпірують своїх людей.</p>
+      </div>
+      <ul class="who">
+        <li>Військові та ССО</li>
+        <li>Правоохоронні органи</li>
+        <li>Державні установи</li>
+        <li>Берегова охорона</li>
+        <li>Пожежно-рятувальні служби</li>
+        <li>Екстрена медична допомога</li>
+        <li>Безпекові підрядники</li>
+        <li>Приватна охорона</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block stone">
+    <div class="wrap">
+      <div class="head">
+        <h2>Що ми можемо запропонувати</h2>
+        <p>Від товарів із каталогу до спорядження, розробленого для вашого підрозділу. Кожен рівень включає все попереднє.</p>
+      </div>
+      <div class="ladder">
+        <div><span class="lvl">Товари з каталогу</span><h3>Закупівля партією</h3><p>Серійне спорядження з нашого асортименту в тій кількості, яка потрібна вашій організації.</p></div>
+        <div><span class="lvl">Ваш комплект</span><h3>Конфігурація під вас</h3><p>Збираємо комплекти за вашою специфікацією: які підсумки, панелі й аксесуари йдуть разом.</p></div>
+        <div><span class="lvl">Наш виріб, ваші зміни</span><h3>Модифікація виробу</h3><p>Адаптуємо наявні вироби: матеріали, колір, розкладку MOLLE, розмірну сітку, маркування.</p></div>
+        <div><span class="lvl">З нуля</span><h3>Розробка під замовлення</h3><p>Наші інженери проєктують нове спорядження під ваше завдання, від прототипу до серії.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap config">
+      <h2>Під ваші вимоги</h2>
+      <div>
+        <ul>
+          <li>Комплектація</li>
+          <li>Конфігурація MOLLE</li>
+          <li>Матеріали</li>
+          <li>Колір і камуфляж</li>
+          <li>Маркування й шеврони</li>
+          <li>Розмірна сітка</li>
+        </ul>
+        <p class="note">Не просто каталог на вибір. Розкажіть, що роблять ваші люди, і ми запропонуємо конфігурацію.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dark">
+    <div class="wrap">
+      <div class="head">
+        <h2>Як це працює</h2>
+        <p>Один менеджер веде ваше замовлення від першого запиту до доставки.</p>
+      </div>
+      <ol class="steps" style="--n:5">
+        <li><h3>Запит</h3><p>Ви надсилаєте завдання, кількість і строки через форму нижче.</p></li>
+        <li><h3>Консультація</h3><p>Обговорюємо сценарії використання, стандарти й потрібні документи.</p></li>
+        <li><h3>Конфігурація або розробка</h3><p>Готуємо специфікацію та зразки на погодження.</p></li>
+        <li><h3>Виробництво</h3><p>Виготовляємо замовлення на власному виробництві в Україні.</p></li>
+        <li><h3>Доставка</h3><p>Відвантажуємо вашій організації на заздалегідь погоджених умовах.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block stone" id="apply-gov">
+    <div class="wrap form-wrap">
+      <div class="form-side">
+        <h2>Запит пропозиції</h2>
+        <p>Опишіть, що вам потрібно, якомога конкретніше. Менеджер зв’яжеться з вами, щоб уточнити деталі.</p>
+        <div class="contact">
+          <div>Оптові та корпоративні замовлення<br><a href="tel:+380688631570">+38 068 863 15 70</a></div>
+          <div><a href="mailto:info@utactic.com">info@utactic.com</a></div>
+        </div>
+      </div>
+      <form data-form="Government quote request" novalidate>
+        <div class="field"><label for="g-org">Організація</label><input id="g-org" name="organisation" required autocomplete="organization"></div>
+        <div class="field"><label for="g-country">Країна</label><input id="g-country" name="country" required autocomplete="country-name"></div>
+        <div class="field full"><label for="g-type">Тип організації</label>
+          <select id="g-type" name="organisation_type" required>
+            <option value="">Оберіть варіант</option>
+            <option value="Military or SOF">Військові або ССО</option>
+            <option value="Law enforcement">Правоохоронний орган</option>
+            <option value="Government agency">Державна установа</option>
+            <option value="Coast guard">Берегова охорона</option>
+            <option value="Fire and rescue">Пожежно-рятувальна служба</option>
+            <option value="EMS or medical">Медична служба</option>
+            <option value="Security contractor or private security">Безпековий підрядник або приватна охорона</option>
+            <option value="Other">Інше</option>
+          </select></div>
+        <div class="field full"><label for="g-products">Потрібні товари</label><input id="g-products" name="products" required placeholder="Наприклад: плитоноски, медичні підсумки, рюкзаки для дронів"></div>
+        <div class="field"><label for="g-qty">Кількість</label><input id="g-qty" name="quantity" required placeholder="Одиниць або комплектів"></div>
+        <div class="field"><label for="g-when">Потрібно до <span class="opt">(необов’язково)</span></label><input id="g-when" name="deadline" placeholder="Місяць і рік"></div>
+        <div class="field full"><label for="g-custom">Рівень кастомізації</label>
+          <select id="g-custom" name="customisation" required>
+            <option value="">Оберіть варіант</option>
+            <option value="Catalogue products as they are">Товари з каталогу як є</option>
+            <option value="Custom configuration of kits">Конфігурація комплектів</option>
+            <option value="Modification of existing products">Модифікація наявних виробів</option>
+            <option value="Development of a new product">Розробка нового виробу</option>
+            <option value="Not sure yet">Поки не знаю</option>
+          </select></div>
+        <div class="field full"><label for="g-req">Вимоги</label><textarea id="g-req" name="requirements" required placeholder="Сценарій використання, стандарти, колір чи камуфляж, маркування, потрібні документи"></textarea></div>
+        <div class="field"><label for="g-name">Контактна особа</label><input id="g-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="g-role">Посада <span class="opt">(необов’язково)</span></label><input id="g-role" name="position" autocomplete="organization-title"></div>
+        <div class="field"><label for="g-email">Електронна пошта</label><input id="g-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="g-phone">Телефон</label><input id="g-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <label class="consent"><input type="checkbox" name="consent" required> Я погоджуюся, що UTACTIC зберігатиме ці дані, щоб опрацювати мій запит і зв’язатися зі мною щодо нього.</label>
+        <div class="submit-row"><button class="btn" type="submit">Запросити пропозицію</button><p class="status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="../assets/logo-white.svg" alt="UTACTIC" width="135" height="26"><div>Український виробник тактичного спорядження та одягу. Спорядження для тих, хто знає.</div></div>
+      <div><h4>Контакти</h4>
+        <div>Оптові та корпоративні замовлення<br><a href="tel:+380688631570">+38 068 863 15 70</a></div>
+        <div><a href="mailto:info@utactic.com">info@utactic.com</a></div>
+        <div><a href="https://t.me/utactic">Telegram</a></div>
+      </div>
+      <div><h4>Шоурум</h4>
+        <div>Київ, вул. Георгія Кірпи, 2Б</div>
+        <div>Пн–Пт 10:00–19:00<br>Сб–Нд 10:00–18:00</div>
+      </div>
+      <div><h4>Партнерам</h4>
+        <div><a href="#dealers" data-go="dealers">Дилерам</a></div>
+        <div><a href="#gov" data-go="gov">Держзамовникам</a></div>
+        <div><a href="https://utactic.com/">Інтернет-магазин</a></div>
+      </div>
+    </div>
+    <div class="small">© UTACTIC</div>
+  </div>
+</footer>
+
+<script>
+/*
+  Where applications go.
+  Paste a webhook URL here (Make.com, Zapier, Formspree, your CRM). The form sends JSON by POST.
+  While it is empty, the form opens the visitor's email app with the filled-in application to info@utactic.com.
+*/
+const FORM_ENDPOINT = '';
+const FALLBACK_EMAIL = 'info@utactic.com';
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(name, focus) {
+  if (name !== 'dealers' && name !== 'gov') name = 'dealers';
+  tabs.forEach(t => {
+    const on = t.dataset.go === name;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    if (on && focus) t.focus();
+  });
+  document.getElementById('panel-dealers').hidden = name !== 'dealers';
+  document.getElementById('panel-gov').hidden = name !== 'gov';
+  document.querySelectorAll('[data-hero]').forEach(el => el.hidden = el.dataset.hero !== name);
+  if (location.hash.slice(1) !== name && !location.hash.startsWith('#apply')) history.replaceState(null, '', '#' + name);
+}
+document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+  e.preventDefault();
+  show(el.dataset.go);
+  if (el.closest('nav, footer')) document.querySelector('.hero').scrollIntoView();
+}));
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  const k = tabs.find(t => t.getAttribute('aria-selected') === 'true').dataset.go;
+  a.href = a.getAttribute('href').split('#')[0] + '#' + k;
+}));
+document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  show(tabs[(cur + 1) % tabs.length].dataset.go, true);
+});
+const tabFromHash = () => {
+  const k = location.hash.slice(1);
+  return k === 'apply-gov' ? 'gov' : k === 'apply-dealers' ? 'dealers' : k;
+};
+show(tabFromHash());
+window.addEventListener('hashchange', () => {
+  show(tabFromHash());
+  const t = document.getElementById(location.hash.slice(1));
+  if (t && location.hash.startsWith('#apply')) t.scrollIntoView();
+});
+
+document.querySelectorAll('form[data-form]').forEach(form => {
+  const status = form.querySelector('.status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'status';
+    if (!form.checkValidity()) {
+      const bad = form.querySelector(':invalid');
+      status.textContent = 'Заповніть позначені поля, щоб надіслати форму.';
+      status.classList.add('err');
+      bad.focus();
+      return;
+    }
+    const fd = new FormData(form);
+    const data = { form: form.dataset.form, language: document.documentElement.lang, page: location.href, sent_at: new Date().toISOString() };
+    for (const [k, v] of fd.entries()) data[k] = data[k] && k === 'directions' ? data[k] + ', ' + v : v;
+    const btn = form.querySelector('button[type="submit"]');
+    if (FORM_ENDPOINT) {
+      btn.disabled = true;
+      status.textContent = 'Надсилаємо…';
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        status.textContent = 'Надіслано. Ми відповімо на вказану пошту.';
+        status.classList.add('ok');
+      } catch (err) {
+        status.textContent = 'Не вдалося надіслати форму. Напишіть нам на ' + FALLBACK_EMAIL + ' або зателефонуйте +38 068 863 15 70.';
+        status.classList.add('err');
+      } finally { btn.disabled = false; }
+    } else {
+      const body = Object.entries(data).filter(([k]) => k !== 'consent').map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v).join('\n');
+      location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent(data.form + ' — ' + (data.company || data.organisation || '')) + '&body=' + encodeURIComponent(body);
+      status.textContent = 'Відкрилася ваша поштова програма із заповненою формою. Надішліть лист, щоб завершити заявку.';
+      status.classList.add('ok');
+    }
+  });
+});
+</script>
+</body>
+</html>
