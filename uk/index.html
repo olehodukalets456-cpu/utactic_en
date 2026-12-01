@@ -61,9 +61,8 @@ p{margin:0}
 .hero{position:relative;color:var(--white);background:var(--olive-deep);overflow:hidden}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,29,29,.92) 0%,rgba(29,29,29,.72) 45%,rgba(29,29,29,.25) 100%)}
-.hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:80px}
-.switchbar{background:var(--white);padding:34px 0}
-.switch{display:inline-flex;align-items:center}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px}
+.switch{display:inline-flex;align-items:center;margin-bottom:56px}
 .switch button{font-family:var(--display);font-weight:700;letter-spacing:.02em;text-transform:uppercase;border:0;cursor:pointer;background:#d9d5cd;color:#2d3030;font-size:clamp(16px,1.9vw,24px);padding:14px 26px}
 .switch button[aria-selected="true"]{background:#2d3030;color:var(--white);font-size:clamp(20px,2.6vw,34px);padding:20px 44px}
 .switch button:not([aria-selected="true"]):hover{background:#c9c4b9}
@@ -187,8 +186,7 @@ footer div > div{margin-bottom:6px}
   .wrap{padding:0 20px}
   .topbar .hide-s{display:none}
   .hero .wrap{padding-top:32px;padding-bottom:48px}
-  .switchbar{padding:20px 0}
-  .switch{display:flex}
+  .switch{display:flex;margin-bottom:36px}
   .switch button{flex:1;padding:12px 8px;font-size:14px}
   .switch button[aria-selected="true"]{flex:1.4;padding:17px 8px;font-size:18px}
   section.block{padding:60px 0}
@@ -225,18 +223,13 @@ footer div > div{margin-bottom:6px}
   </div>
 </header>
 
-<div class="switchbar" aria-label="Тип співпраці">
+<section class="hero" aria-label="Тип співпраці">
+  <img class="hero-img on" src="../assets/img/mainbanner_01.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="switch" role="tablist" aria-label="Оберіть, хто ви">
       <button role="tab" id="tab-dealers" aria-controls="panel-dealers" aria-selected="true" data-go="dealers">Дилери</button>
       <button role="tab" id="tab-gov" aria-controls="panel-gov" aria-selected="false" tabindex="-1" data-go="gov">Держсектор</button>
     </div>
-  </div>
-</div>
-
-<section class="hero">
-  <img class="hero-img on" src="../assets/img/mainbanner_01.webp" alt="" aria-hidden="true">
-  <div class="wrap">
     <div data-hero="dealers">
       <h1>Станьте дилером UTACTIC</h1>
       <p class="lead">Партнерство для тактичних магазинів, продавців спорядження і дистриб’юторів по всій Європі. Українське спорядження власної розробки й виробництва, випробуване в бойових умовах.</p>
@@ -547,7 +540,7 @@ function show(name, focus) {
 document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
   e.preventDefault();
   show(el.dataset.go);
-  if (el.closest('nav, footer')) document.querySelector('.switchbar').scrollIntoView();
+  if (el.closest('nav, footer')) document.querySelector('.hero').scrollIntoView();
 }));
 document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
   const k = tabs.find(t => t.getAttribute('aria-selected') === 'true').dataset.go;
