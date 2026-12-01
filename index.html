@@ -1,688 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Training Tracker — 52-Week Dashboard by TANK Company</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTACTIC for Partners — Dealers and Government Sales in Europe</title>
+<meta name="description" content="Become a UTACTIC dealer or request a quote for government and institutional orders. Ukrainian tactical gear, developed, manufactured and tested in combat conditions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#060606;--bg2:#0e0e0e;--card:#131313;--card2:#181818;
-  --border:#1f1f1f;--border2:#2a2a2a;--white:#f4f0eb;
-  --muted:#5a5a5a;--muted2:#888;
-  --accent:#00d4ff;--accent-dim:rgba(0,212,255,0.08);--accent-glow:rgba(0,212,255,0.22);
-  --red:#ff3b30;--red-dim:rgba(255,59,48,0.1);--r:14px;
+  --ink:#1d1d1d;
+  --olive:#3a3e32;
+  --olive-deep:#2b3022;
+  --field:#6c6f5d;
+  --stone:#f4f4f2;
+  --line:#d9d9d4;
+  --muted:#5c5e55;
+  --signal:#78b520;
+  --white:#fff;
+  --display:'Unbounded',sans-serif;
+  --text:'Exo 2',sans-serif;
+  --wrap:1180px;
 }
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
-#web-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.4}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 64px;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-nav.scrolled{background:rgba(6,6,6,.92);backdrop-filter:blur(20px);border-color:var(--border)}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.1em;color:var(--white);text-decoration:none}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
-.nav-links a{color:var(--muted2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:var(--white)}
-.btn-nav{background:var(--accent);color:#000;font-weight:700;font-size:13px;padding:10px 24px;border-radius:8px;text-decoration:none;transition:box-shadow .2s,transform .2s}
-.btn-nav:hover{box-shadow:0 0 24px var(--accent-glow);transform:translateY(-1px)}
-section{position:relative;z-index:1}
-.wrap{max-width:1100px;margin:0 auto;padding:0 64px}
-.sec-label{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,72px);line-height:.95;letter-spacing:.03em}
-h2 .g{color:var(--accent)}
-.sub{color:var(--muted2);font-size:16px;max-width:560px;margin-top:14px;line-height:1.7}
-.sub.c{margin:14px auto 0;text-align:center}
-.tc{text-align:center}
-#hero{min-height:100vh;display:flex;align-items:center;padding:140px 64px 100px;position:relative;overflow:hidden}
-.hero-glow{position:absolute;top:0;right:0;width:55%;height:100%;background:radial-gradient(ellipse 60% 70% at 80% 40%,rgba(0,212,255,0.07) 0%,transparent 65%);pointer-events:none}
-.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:2}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--accent);margin-bottom:28px;letter-spacing:.04em}
-.hero-badge .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6.5vw,88px);line-height:.9;letter-spacing:.03em;margin-bottom:24px}
-h1 .g{color:var(--accent)}
-.hero-p{font-size:17px;color:var(--muted2);line-height:1.75;max-width:440px;margin-bottom:16px}
-.hero-price-wrap{display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.hero-price-old span{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);text-decoration:line-through;text-decoration-color:#fff;text-decoration-thickness:1px;line-height:1}
-.hero-price-arrow{font-size:18px;color:var(--accent);animation:bounce 1.5s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#000;font-weight:700;font-size:15px;padding:16px 36px;border-radius:10px;text-decoration:none;transition:all .25s;letter-spacing:.02em}
-.btn-primary:hover{box-shadow:0 0 40px var(--accent-glow);transform:translateY(-2px)}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);font-weight:500;font-size:15px;padding:16px 28px;border-radius:10px;border:1px solid var(--border2);text-decoration:none;transition:border-color .2s,color .2s}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.hero-pills{display:flex;align-items:center;gap:20px;margin-top:20px;flex-wrap:wrap}
-.pill{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted2)}
-.pill .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
-.dash-mock{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:20px;width:100%;max-width:400px;box-shadow:0 0 80px rgba(0,212,255,0.06);animation:float 4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.dash-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.06em}
-.dash-week{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.1em}
-.dash-chart{height:80px;background:var(--bg2);border-radius:8px;margin-bottom:16px;overflow:hidden}
-.dash-chart svg{width:100%;height:100%}
-.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.dash-stat{background:var(--bg2);border-radius:8px;padding:10px 12px}
-.dash-stat-label{font-size:10px;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.dash-stat-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);line-height:1}
-.up{color:var(--accent);font-size:12px;margin-left:4px;font-family:'DM Sans',sans-serif;font-weight:600}
-.dash-bars{display:flex;flex-direction:column;gap:6px}
-.dash-bar-row{display:flex;align-items:center;gap:8px;font-size:11px}
-.dash-bar-label{color:var(--muted2);width:60px;flex-shrink:0}
-.dash-bar-track{flex:1;height:5px;background:var(--border2);border-radius:3px;overflow:hidden}
-.dash-bar-fill{height:100%;background:var(--accent);border-radius:3px;width:0;transition:width 1.4s ease}
-.dash-bar-pct{color:var(--accent);font-weight:600;width:32px;text-align:right;font-size:11px}
-#problems{padding:100px 0;border-top:1px solid var(--border)}
-.problems-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:56px}
-.prob-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:22px 26px;display:flex;align-items:flex-start;gap:14px;transition:background .4s,border-color .4s;opacity:0;transform:translateY(24px)}
-.prob-card.vis{opacity:1;transform:translateY(0);transition:opacity .85s cubic-bezier(0.22,1,0.36,1),transform .85s cubic-bezier(0.22,1,0.36,1),background .4s,border-color .4s}
-.prob-card:hover{background:var(--card2);border-color:rgba(255,59,48,.22)}
-.prob-icon{width:34px;height:34px;flex-shrink:0;border-radius:8px;background:var(--red-dim);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--red);font-weight:700}
-.prob-text{font-size:15px;color:var(--muted2);line-height:1.55;padding-top:4px}
-#forwho{padding:100px 0;border-top:1px solid var(--border)}
-.forwho-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:56px}
-.fw-col{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:32px}
-.fw-col-head{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.fw-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
-.fw-icon.yes{background:var(--accent-dim);color:var(--accent)}
-.fw-icon.no{background:var(--red-dim);color:var(--red)}
-.fw-col-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em}
-.check-list{list-style:none;display:flex;flex-direction:column;gap:14px}
-.check-list li{display:flex;gap:12px;font-size:15px;color:var(--muted2);line-height:1.5}
-.ck{flex-shrink:0;font-size:12px;margin-top:3px;font-weight:700}
-.fw-col.yes .ck{color:var(--accent)}
-.fw-col.no .ck{color:var(--red)}
-.mid-cta{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card);padding:56px 64px;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;z-index:1;overflow:hidden}
-.mid-cta::before{content:'';position:absolute;left:-100px;top:50%;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,255,0.05) 0%,transparent 70%);pointer-events:none}
-.mid-cta-text h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,44px);letter-spacing:.04em;line-height:1;margin-bottom:8px}
-.mid-cta-text h3 .g{color:var(--accent)}
-.mid-cta-text p{font-size:15px;color:var(--muted2)}
-#inside{padding:100px 0;border-top:1px solid var(--border)}
-.inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:56px}
-.inside-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:28px;transition:background .4s,border-color .4s;opacity:0;transform:translateY(24px)}
-.inside-card.vis{opacity:1;transform:translateY(0);transition:opacity .85s cubic-bezier(0.22,1,0.36,1),transform .85s cubic-bezier(0.22,1,0.36,1),background .4s,border-color .4s}
-.inside-card:hover{background:var(--card2);border-color:rgba(0,212,255,.18)}
-.ic-icon{width:44px;height:44px;border-radius:10px;background:var(--accent-dim);border:1px solid rgba(0,212,255,.14);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;position:relative;overflow:hidden}
-.ic-icon .icon-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;transition:opacity .4s,transform .4s}
-.ic-icon .icon-frame.hidden{opacity:0;transform:translateY(8px)}
-.ic-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;margin-bottom:8px}
-.ic-desc{font-size:14px;color:var(--muted2);line-height:1.65}
-#results{padding:100px 0;border-top:1px solid var(--border)}
-.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.carousel-wrap{position:relative;overflow:hidden;margin-top:56px}
-.carousel-track{display:flex;gap:10px;transition:transform .4s ease}
-.carousel-dots{display:none;justify-content:center;gap:8px;margin-top:20px}
-.carousel-dot{width:7px;height:7px;border-radius:50%;background:var(--border2);transition:background .2s,transform .2s;cursor:pointer}
-.carousel-dot.active{background:var(--accent);transform:scale(1.2)}
-.res-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:28px;transition:background .4s,border-color .4s;opacity:0;transform:translateY(24px);display:flex;flex-direction:column;gap:14px}
-.res-card.vis{opacity:1;transform:translateY(0);transition:opacity .85s cubic-bezier(0.22,1,0.36,1),transform .85s cubic-bezier(0.22,1,0.36,1)}
-.res-card:hover{background:var(--card2);border-color:rgba(0,212,255,.18)}
-.stars{color:var(--accent);font-size:14px;letter-spacing:2px}
-.res-quote{font-size:14px;color:var(--muted2);line-height:1.7;flex:1}
-.res-author{display:flex;align-items:center;gap:12px;margin-top:4px}
-.res-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:15px;font-weight:700;flex-shrink:0;color:#000}
-.res-author-info{display:flex;flex-direction:column;gap:2px}
-.res-name{font-weight:700;font-size:14px;color:var(--white)}
-.res-tag{font-size:12px;color:var(--muted)}
-#faq{padding:100px 0;border-top:1px solid var(--border)}
-.faq-list{margin-top:56px;display:flex;flex-direction:column;gap:8px;max-width:760px;margin-left:auto;margin-right:auto}
-.faq-item{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
-.faq-item.open{border-color:rgba(0,212,255,.22)}
-.faq-q{width:100%;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;text-align:left;padding:22px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
-.faq-q:hover,.faq-item.open .faq-q{color:var(--accent)}
-.faq-chevron{width:28px;height:28px;flex-shrink:0;border:1px solid var(--border2);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:transform .3s,border-color .2s,background .2s;font-size:11px;color:var(--muted2)}
-.faq-item.open .faq-chevron{transform:rotate(180deg);border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:15px;color:var(--muted2);line-height:1.75}
-.faq-item.open .faq-a{max-height:300px;padding:0 24px 22px}
-#cta{padding:80px 0 120px;border-top:1px solid var(--border)}
-.cta-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:72px 48px;text-align:center;position:relative;overflow:hidden;max-width:780px;margin:0 auto}
-.cta-box::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(0,212,255,0.055) 0%,transparent 70%);pointer-events:none}
-.cta-inner{position:relative;z-index:1}
-.cta-box h2{font-size:clamp(48px,6vw,72px);margin-bottom:16px}
-.cta-box p{font-size:16px;color:var(--muted2);max-width:440px;margin:0 auto 32px;line-height:1.7}
-.price-anchor{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:24px}
-.price-old{font-size:36px;color:var(--red);text-decoration:line-through;text-decoration-color:#fff;text-decoration-thickness:1px;font-family:'Bebas Neue',sans-serif}
-.price-new{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--accent);line-height:1}
-.price-label{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;align-self:flex-end;padding-bottom:8px}
-.btn-large{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#000;font-weight:700;font-size:16px;padding:18px 48px;border-radius:10px;text-decoration:none;transition:all .25s}
-.btn-large:hover{box-shadow:0 0 50px var(--accent-glow);transform:translateY(-2px)}
-.cta-note{font-size:13px;color:var(--muted);margin-top:16px}
-.cta-note span{margin:0 8px}
-.insta-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted2);font-size:13px;text-decoration:none;transition:color .2s}
-.insta-link:hover{color:var(--accent)}
-.insta-icon{width:18px;height:18px}
-footer{padding:28px 64px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);position:relative;z-index:1}
-footer a{color:var(--muted);text-decoration:none;transition:color .2s}
-footer a:hover{color:var(--white)}
-.footer-links{display:flex;gap:24px}
-.fade-up{opacity:0;transform:translateY(36px)}
-.fade-up.vis{opacity:1;transform:translateY(0);transition:opacity .9s cubic-bezier(0.22,1,0.36,1),transform .9s cubic-bezier(0.22,1,0.36,1)}
-@media(max-width:900px){
-  nav{padding:16px 24px}.nav-links{display:none}
-  #hero{padding:90px 24px 48px}.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}
-  .wrap{padding:0 24px}
-  .problems-grid,.forwho-grid,.inside-grid,.results-grid{grid-template-columns:1fr}
-  .cta-box{padding:40px 24px}
-  footer{flex-direction:column;gap:12px;padding:24px;text-align:center}
-  #problems,#forwho,#inside,#results,#faq{padding:56px 0}
-  #cta{padding:40px 0 72px}
-  .mid-cta{flex-direction:column;text-align:center;padding:40px 24px}
-  .carousel-wrap{padding:0 24px}.carousel-track{padding-bottom:4px}
-  .res-card{min-width:calc(100vw - 80px);opacity:1;transform:none}
-  .carousel-dots{display:flex}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(34px,5.2vw,64px);line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.15;text-transform:uppercase}
+h3{font-family:var(--text);font-size:20px;font-weight:700;line-height:1.3}
+p{margin:0}
+.lead{font-size:20px;line-height:1.5;max-width:34em}
+
+/* top bar + header, same order as utactic.com */
+.topbar{background:var(--ink);color:#d2d2d2;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
+.topbar a{text-decoration:none}
+.topbar a:hover{color:var(--white)}
+.header{background:var(--olive);color:var(--white)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
+.header .logo img{height:30px;width:auto}
+.header nav{display:flex;gap:28px;font-size:16px}
+.header nav a{text-decoration:none;opacity:.9}
+.header nav a:hover{opacity:1;color:var(--white);text-decoration:underline;text-underline-offset:5px}
+
+/* hero with the audience switch */
+.hero{position:relative;color:var(--white);background:var(--olive-deep);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,29,29,.92) 0%,rgba(29,29,29,.72) 45%,rgba(29,29,29,.25) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:72px}
+.switch{display:inline-flex;margin-bottom:56px;border:2px solid var(--white)}
+.switch button{font-family:var(--display);font-weight:700;font-size:clamp(15px,1.8vw,22px);letter-spacing:.04em;text-transform:uppercase;padding:16px 30px;border:0;background:transparent;color:var(--white);cursor:pointer}
+.switch button[aria-selected="true"]{background:var(--white);color:var(--ink)}
+.switch button:not([aria-selected="true"]):hover{background:rgba(255,255,255,.12)}
+.hero h1{max-width:13em;margin-bottom:22px}
+.hero .lead{color:#e6e6e0;margin-bottom:36px}
+.btn{display:inline-block;font-family:var(--text);font-weight:600;font-size:16px;padding:15px 30px;background:var(--field);color:var(--white);border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--olive)}
+.btn-light{background:var(--white);color:var(--ink)}
+.btn-light:hover{background:#e7e7e1}
+
+/* panels */
+[role="tabpanel"][hidden]{display:none}
+section.block{padding:88px 0}
+section.block.stone{background:var(--stone)}
+section.block.dark{background:var(--olive);color:var(--white)}
+.head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:48px}
+.head p{color:var(--muted);max-width:36em}
+.dark .head p{color:#d8d9d0}
+
+/* why: four facts in a row, separated by rules */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.facts > div{padding:26px 28px 0 0}
+.facts > div + div{padding-left:28px;border-left:1px solid var(--line)}
+.facts h3{margin-bottom:10px}
+.facts p{color:var(--muted);font-size:16px}
+
+/* who: plain list in columns */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.who li{list-style:none;padding:18px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:18px}
+.who{padding:0;margin:0;column-gap:32px}
+
+/* range strip with real product photos */
+.range{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:40px}
+.range figure{margin:0;position:relative}
+.range img{aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.range figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-weight:600;font-size:15px;color:var(--white);background:linear-gradient(transparent,rgba(29,29,29,.85))}
+
+/* steps: real sequences only */
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);counter-reset:s;margin:0;padding:0}
+.steps li{list-style:none;position:relative;padding:22px 24px 0 0;border-top:2px solid rgba(255,255,255,.35)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--display);font-weight:700;font-size:15px;display:block;margin-bottom:14px;color:var(--white)}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:16px;color:#d8d9d0}
+
+/* ladder for gov "what we can provide" */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:end}
+.ladder > div{background:var(--stone);padding:24px 22px;border-top:4px solid var(--field)}
+.ladder > div:nth-child(1){min-height:200px}
+.ladder > div:nth-child(2){min-height:240px}
+.ladder > div:nth-child(3){min-height:280px}
+.ladder > div:nth-child(4){min-height:320px;background:var(--olive);color:var(--white);border-top-color:var(--white)}
+.ladder h3{margin-bottom:10px}
+.ladder p{font-size:16px;color:var(--muted)}
+.ladder > div:nth-child(4) p{color:#d8d9d0}
+.ladder .lvl{font-size:14px;color:var(--muted);margin-bottom:28px;display:block}
+.ladder > div:nth-child(4) .lvl{color:#d8d9d0}
+
+.config{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.config ul{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.config li{list-style:none;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:18px}
+.config li:nth-child(odd){padding-right:20px}
+.config .note{margin-top:22px;color:var(--muted);font-size:16px}
+
+/* markets */
+.markets{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.markets p{color:var(--muted)}
+.markets p + p{margin-top:14px}
+
+/* form */
+.form-wrap{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start}
+.form-side p{color:var(--muted);margin-top:16px}
+.contact{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;font-size:16px}
+.contact a{text-decoration:none;font-weight:600}
+.contact a:hover{text-decoration:underline}
+.contact div + div{margin-top:8px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label,.legend{font-weight:600;font-size:15px}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid #b9bbb2;border-radius:0;padding:13px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+fieldset{border:0;padding:0;margin:0}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin-top:9px}
+.checks label{display:flex;gap:9px;align-items:center;font-weight:400;font-size:16px;cursor:pointer}
+.checks input{width:18px;height:18px;padding:0;accent-color:var(--olive)}
+.consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--muted)}
+.consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--olive)}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.status{font-size:16px}
+.status.ok{color:var(--olive);font-weight:600}
+.status.err{color:#a3261b;font-weight:600}
+input:user-invalid,select:user-invalid{border-color:#a3261b}
+
+/* footer */
+footer{background:var(--ink);color:#d2d2d2;padding:56px 0 40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:4fr 3fr 3fr 2fr;gap:32px}
+footer img{height:26px;width:auto;margin-bottom:16px}
+footer h4{font-family:var(--text);color:var(--white);font-size:16px;margin:0 0 12px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--white);text-decoration:underline}
+footer .small{margin-top:40px;padding-top:20px;border-top:1px solid #333;font-size:13px;color:#8e8e8e}
+footer div > div{margin-bottom:6px}
+
+@media (max-width:980px){
+  .head,.config,.markets,.form-wrap{grid-template-columns:1fr;gap:24px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts > div:nth-child(3){padding-left:0;border-left:0}
+  .facts > div{padding-bottom:26px}
+  .who{grid-template-columns:1fr 1fr}
+  .range{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .ladder{grid-template-columns:1fr 1fr}
+  .ladder > div{min-height:0 !important}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .header nav{display:none}
 }
-/* MUSCLE CHARTS */
-#muscle-charts{padding:100px 0;border-top:1px solid var(--border);position:relative;overflow:hidden}
-.charts-header{text-align:center;margin-bottom:48px}
-.charts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.mccard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:20px;opacity:0;transform:translateY(20px)}
-.mccard.vis{opacity:1;transform:translateY(0);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1)}
-.mccard:hover{border-color:rgba(0,212,255,.3);background:var(--card2)}
-.mccard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.mccard-name{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.06em}
-.mccard-badge{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-dim);padding:3px 8px;border-radius:4px}
-.mccard-badge.warn{color:#ff9500;background:rgba(255,149,0,0.1)}
-.mcsvg{width:100%;height:60px;margin-bottom:10px}
-.mccard-stats{display:flex;gap:16px}
-.mcs{display:flex;flex-direction:column;gap:2px}
-.mcs-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-.mcs-val{font-size:13px;font-weight:700;color:var(--white)}
-.mcs-val.g{color:var(--accent)}
-/* floating bg lines */
-.bg-line{position:fixed;pointer-events:none;z-index:0;opacity:0}
-@media(max-width:900px){.charts-grid{grid-template-columns:1fr 1fr}}
-/* BUNDLE */
-.bundle-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;overflow:hidden;position:relative}
-.bundle-box::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,255,0.06) 0%,transparent 70%);pointer-events:none}
-.bundle-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.bundle-left{padding:48px;border-right:1px solid var(--border2)}
-.bundle-right{padding:40px;display:flex;flex-direction:column;gap:12px;justify-content:center}
-.bundle-product{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px}
-.bp-icon{font-size:20px;width:36px;text-align:center}
-.bp-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.04em;flex:1}
-.bp-sub{font-size:11px;color:var(--muted);width:110px}
-.bp-price{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent)}
-.bundle-plus{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);line-height:1}
-.bundle-total-row{background:var(--accent-dim);border:1px solid rgba(0,212,255,.2);border-radius:12px;padding:16px 20px;margin-top:4px}
-.bt-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
-.bt-val{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--accent);line-height:1;margin-bottom:2px}
-.bt-save{font-size:12px;color:var(--muted2)}
-.order-bump{background:var(--bg2);border:1px solid rgba(0,212,255,.25);border-radius:12px;padding:20px 24px;margin-bottom:24px;text-align:left}
-.bump-label{display:flex;align-items:flex-start;gap:16px;cursor:pointer}
-.bump-label input[type=checkbox]{width:20px;height:20px;flex-shrink:0;margin-top:2px;accent-color:var(--accent);cursor:pointer}
-.bump-text{display:flex;flex-direction:column;gap:4px}
-.bump-title{font-weight:700;font-size:14px;color:var(--white);letter-spacing:.04em}
-.bump-plus{color:var(--accent);margin-left:6px}
-.bump-desc{font-size:13px;color:var(--muted2);line-height:1.5}
-@media(max-width:900px){.bundle-inner{grid-template-columns:1fr}.bundle-left{border-right:none;border-bottom:1px solid var(--border2)}.bundle-left,.bundle-right{padding:32px 24px}}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .topbar .hide-s{display:none}
+  .hero .wrap{padding-top:32px;padding-bottom:48px}
+  .switch{display:flex;margin-bottom:36px}
+  .switch button{flex:1;padding:14px 10px}
+  section.block{padding:60px 0}
+  .facts,.who,.steps,.ladder,.config ul{grid-template-columns:1fr}
+  .facts > div,.facts > div + div{padding-left:0;border-left:0}
+  .range{grid-template-columns:1fr 1fr}
+  form{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+  .lead{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<canvas id="web-canvas"></canvas>
-<nav id="navbar">
-  <a href="#" class="logo">TANK<span>.</span>COMPANY</a>
-  <ul class="nav-links">
-    <li><a href="#problems">The Problem</a></li>
-    <li><a href="#inside">What's Inside</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="https://www.instagram.com/tank_company" target="_blank" class="insta-link">
-      <svg class="insta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      @tank_company
-    </a></li>
-  </ul>
-  <a href="#" class="btn-nav" data-buy>Get The Tracker — $19</a>
-</nav>
 
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-badge"><div class="dot"></div>The Mathematical Engine for Lean Mass</div>
-      <h1>Engineer Your<br><span class="g">Muscle</span><br>Adaptation</h1>
-      <p class="hero-p">Stop guessing your lifts. If you are not logging strict progressive overload, you are leaving 50% of your mass on the table. Track every micro-progression, force adaptation, and eliminate junk volume.</p>
-      <div class="hero-price-wrap">
-        <div class="hero-price-old"><span>$45</span></div>
-        <div class="hero-price-arrow">↓</div>
-      </div>
-      <div class="hero-actions">
-        <a href="#" class="btn-primary" data-buy>Unlock the System — $19</a>
-        <a href="#inside" class="btn-ghost">See the Architecture</a>
-      </div>
-      <div class="hero-pills">
-        <div class="pill"><div class="dot"></div>Google Sheets + Excel</div>
-        <div class="pill"><div class="dot"></div>Instant delivery</div>
-        <div class="pill"><div class="dot"></div>Works with any program</div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="dash-mock">
-        <div class="dash-top">
-          <div class="dash-title">Progress Dashboard</div>
-          <div class="dash-week" id="dash-week-label">Week 1</div>
-        </div>
-        <div class="dash-chart">
-          <svg viewBox="0 0 380 80" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.3"/>
-                <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <path id="chart-area" d="" fill="url(#cg)"/>
-            <path id="chart-line" d="" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="dash-stats">
-          <div class="dash-stat">
-            <div class="dash-stat-label">Total Volume</div>
-            <div class="dash-stat-val" id="val-volume">—<span class="up" id="val-vu"></span></div>
-          </div>
-          <div class="dash-stat">
-            <div class="dash-stat-label">Best PR</div>
-            <div class="dash-stat-val" id="val-pr">—<span class="up" id="val-pu"></span></div>
-          </div>
-        </div>
-        <div class="dash-bars">
-          <div class="dash-bar-row"><span class="dash-bar-label">Chest</span><div class="dash-bar-track"><div class="dash-bar-fill" id="b-chest"></div></div><span class="dash-bar-pct" id="p-chest">0%</span></div>
-          <div class="dash-bar-row"><span class="dash-bar-label">Back</span><div class="dash-bar-track"><div class="dash-bar-fill" id="b-back"></div></div><span class="dash-bar-pct" id="p-back">0%</span></div>
-          <div class="dash-bar-row"><span class="dash-bar-label">Legs</span><div class="dash-bar-track"><div class="dash-bar-fill" id="b-legs"></div></div><span class="dash-bar-pct" id="p-legs">0%</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="problems">
+<div class="topbar">
   <div class="wrap">
-    <div class="tc fade-up">
-      <span class="sec-label">The Problem</span>
-      <h2>You Are Just<br><span class="g">Exercising</span><br>Not Training</h2>
-      <p class="sub c">Lifting whatever feels heavy today is not a strategy. Without data, your muscles have zero biological reason to grow.</p>
-    </div>
-    <div class="problems-grid">
-      <div class="prob-card"><div class="prob-icon">✕</div><p class="prob-text">You don't remember what you lifted last week — so you can't know if you're actually progressing</p></div>
-      <div class="prob-card"><div class="prob-icon">✕</div><p class="prob-text">You've been stuck at the same weights for months but can't identify which exercises are the problem</p></div>
-      <div class="prob-card"><div class="prob-icon">✕</div><p class="prob-text">You train consistently but have no visual proof of progress — no charts, no trends, no data</p></div>
-      <div class="prob-card"><div class="prob-icon">✕</div><p class="prob-text">You use a notes app or memory — neither shows you patterns, volume trends, or where you're falling behind</p></div>
-      <div class="prob-card"><div class="prob-icon">✕</div><p class="prob-text">You don't know your consistency rate — how many sessions you actually completed vs planned</p></div>
-      <div class="prob-card"><div class="prob-icon">✕</div><p class="prob-text">Without tracking volume over time, progressive overload is impossible to execute systematically</p></div>
-    </div>
+    <span>Wholesale and corporate orders: <a href="tel:+380688631570">+38 068 863 15 70</a></span>
+    <a class="hide-s" href="mailto:info@utactic.com">info@utactic.com</a>
   </div>
-</section>
-
-<section id="forwho">
-  <div class="wrap">
-    <div class="tc fade-up">
-      <span class="sec-label">Who It's For</span>
-      <h2>Beginner or Advanced —<br><span class="g">It Doesn't Matter</span></h2>
-      <p class="sub c">If you lift without tracking, you're leaving progress on the table. Starting from day one gives you 52 weeks of data that will change how you train.</p>
-    </div>
-    <div class="forwho-grid">
-      <div class="fw-col yes fade-up">
-        <div class="fw-col-head"><div class="fw-icon yes">✓</div><div class="fw-col-title">Get this if</div></div>
-        <ul class="check-list">
-          <li><span class="ck">✓</span>You're just starting out and want to see your progress from day one — charts make it real and motivating</li>
-          <li><span class="ck">✓</span>You've trained for years and want to finally know which lifts are actually moving</li>
-          <li><span class="ck">✓</span>You want visual proof — graphs that show your progress week over week, muscle group by muscle group</li>
-          <li><span class="ck">✓</span>You follow any training program and want to log everything in one auto-updating place</li>
-        </ul>
-      </div>
-      <div class="fw-col no fade-up">
-        <div class="fw-col-head"><div class="fw-icon no">✕</div><div class="fw-col-title">Don't get this if</div></div>
-        <ul class="check-list">
-          <li><span class="ck">✕</span>You're looking for a training program — this tracks any program you follow, it doesn't prescribe one</li>
-          <li><span class="ck">✕</span>You're not willing to spend 2–3 minutes logging after each session</li>
-          <li><span class="ck">✕</span>You don't use Google Sheets or Excel at all</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="mid-cta fade-up">
-  <div class="mid-cta-text">
-    <h3>A System<br><span class="g">Not a Spreadsheet</span></h3>
-    <p>52 weeks. Auto-updating charts. Built with professional athletes. $19 one time.</p>
-  </div>
-  <a href="#" class="btn-primary" data-buy>Get Instant Access →</a>
 </div>
 
-<section id="inside">
+<header class="header">
   <div class="wrap">
-    <div class="tc fade-up">
-      <span class="sec-label">What's Inside</span>
-      <h2>One Spreadsheet<br><span class="g">Full Visibility</span></h2>
-      <p class="sub c">Developed with professional athletes. Every feature exists because someone needed it to train smarter.</p>
+    <a class="logo" href="https://utactic.com/en/" aria-label="UTACTIC online store"><img src="assets/logo-white.svg" alt="UTACTIC" width="155" height="30"></a>
+    <nav aria-label="Main">
+      <a href="#dealers" data-go="dealers">Dealers</a>
+      <a href="#gov" data-go="gov">Government sales</a>
+      <a href="https://utactic.com/en/">Online store</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Partnership type">
+  <img class="hero-img on" src="assets/img/mainbanner_01.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="switch" role="tablist" aria-label="Choose who you are">
+      <button role="tab" id="tab-dealers" aria-controls="panel-dealers" aria-selected="true" data-go="dealers">Dealers</button>
+      <button role="tab" id="tab-gov" aria-controls="panel-gov" aria-selected="false" tabindex="-1" data-go="gov">Gov</button>
     </div>
-    <div class="inside-grid">
-      <div class="inside-card"><div class="ic-icon"><div class="icon-frame">📊</div><div class="icon-frame hidden">📈</div></div><div class="ic-title">Auto-Updating Dashboard</div><p class="ic-desc">Log your sets and the dashboard updates automatically. Charts, trends, and PR tracking — built in. No manual calculations, ever.</p></div>
-      <div class="inside-card"><div class="ic-icon"><div class="icon-frame">📅</div><div class="icon-frame hidden">🗓️</div></div><div class="ic-title">52-Week System</div><p class="ic-desc">A full year of structured tracking organized by muscle group. Week 1 to Week 52 — every session in one place.</p></div>
-      <div class="inside-card"><div class="ic-icon"><div class="icon-frame">🏆</div><div class="icon-frame hidden">⚡</div></div><div class="ic-title">PR & Volume Tracking</div><p class="ic-desc">Every personal record logged automatically. Volume per muscle group tracked weekly — see exactly what's growing and what's not.</p></div>
-      <div class="inside-card"><div class="ic-icon"><div class="icon-frame">🎯</div><div class="icon-frame hidden">✅</div></div><div class="ic-title">Target vs Actual</div><p class="ic-desc">Set your target weight for each exercise. The tracker compares it to what you actually lifted — so you see the gap clearly, every session.</p></div>
-      <div class="inside-card"><div class="ic-icon"><div class="icon-frame">📉</div><div class="icon-frame hidden">🔍</div></div><div class="ic-title">Consistency Rate</div><p class="ic-desc">Completion percentage calculated automatically. No more thinking you're consistent — you'll see the real number. Honest, clean, unavoidable.</p></div>
-      <div class="inside-card"><div class="ic-icon"><div class="icon-frame">⚙️</div><div class="icon-frame hidden">🔧</div></div><div class="ic-title">Works With Any Program</div><p class="ic-desc">Push/Pull/Legs, Upper/Lower, Full Body — the tracker adapts to your program. Not the other way around.</p></div>
+    <div data-hero="dealers">
+      <h1>Become a UTACTIC dealer</h1>
+      <p class="lead">Partnership for tactical stores, gear retailers and distributors across Europe. Ukrainian equipment, developed and manufactured in-house and tested in combat conditions.</p>
+      <a class="btn btn-light" href="#apply-dealers">Apply to become a dealer</a>
+    </div>
+    <div data-hero="gov" hidden>
+      <h1>Government and institutional sales</h1>
+      <p class="lead">Equipment for organisations and units, from serial production to custom development built around your requirements.</p>
+      <a class="btn btn-light" href="#apply-gov">Request a quote</a>
     </div>
   </div>
 </section>
 
-<!-- BG FLOATING CHARTS -->
-<svg class="bg-line" style="top:20%;left:-5%;width:55%;height:200px;animation:bgFloat 9s ease-in-out infinite" viewBox="0 0 600 120"><defs><linearGradient id="bgl1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0"/><stop offset="30%" stop-color="#00d4ff" stop-opacity="0.4"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs><polyline points="0,90 60,80 120,70 180,65 240,55 300,45 360,38 420,30 480,22 540,18 600,12" fill="none" stroke="url(#bgl1)" stroke-width="1.5"/></svg>
-<svg class="bg-line" style="top:45%;right:-5%;width:50%;height:160px;animation:bgFloat 12s ease-in-out infinite 2s" viewBox="0 0 600 120"><defs><linearGradient id="bgl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.3"/><stop offset="60%" stop-color="#00d4ff" stop-opacity="0.15"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs><polyline points="0,30 60,40 120,35 180,50 240,42 300,55 360,48 420,60 480,52 540,65 600,58" fill="none" stroke="url(#bgl2)" stroke-width="1"/></svg>
-<svg class="bg-line" style="bottom:25%;left:10%;width:45%;height:140px;animation:bgFloat 10s ease-in-out infinite 4s" viewBox="0 0 500 100"><defs><linearGradient id="bgl3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0"/><stop offset="50%" stop-color="#00d4ff" stop-opacity="0.3"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs><polyline points="0,70 50,65 100,58 150,50 200,45 250,38 300,32 350,25 400,20 450,15 500,10" fill="none" stroke="url(#bgl3)" stroke-width="1.2"/></svg>
-<style>@keyframes bgFloat{0%,100%{opacity:0.07;transform:translateY(0)}50%{opacity:0.12;transform:translateY(-6px)}}</style>
+<!-- ======================= DEALERS ======================= -->
+<main>
+<div role="tabpanel" id="panel-dealers" aria-labelledby="tab-dealers">
 
-<!-- MUSCLE CHARTS -->
-<section id="muscle-charts">
-  <div class="wrap">
-    <div class="charts-header fade-up">
-      <span class="sec-label">Inside the Tracker</span>
-      <h2>Surgical Precision<br><span class="g">for Every Muscle</span></h2>
-      <p class="sub c" style="margin:14px auto 0">Stop doing junk volume. See exactly which body parts are growing and which ones are lagging behind. Adjust your programming instantly based on hard data.</p>
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <h2>Why UTACTIC</h2>
+        <p>A Ukrainian manufacturer of tactical gear and apparel with its own development, engineering, design and production.</p>
+      </div>
+      <div class="facts">
+        <div><h3>Tested in combat</h3><p>Every product goes through mandatory real-world testing in combat zones before it reaches the catalogue.</p></div>
+        <div><h3>Own production</h3><p>We design, engineer and manufacture in Ukraine, so we control materials, quality and lead times.</p></div>
+        <div><h3>Full range</h3><p>Apparel, pouches, body armor, medical gear, belts and load bearing, backpacks, sniping and drone equipment.</p></div>
+        <div><h3>Partner support</h3><p>A dedicated manager for your account, product photos and descriptions for your store.</p></div>
+      </div>
+      <div class="range" aria-label="Product range">
+        <figure><img src="assets/img/odjag.webp" alt="UTACTIC tactical apparel in the field" loading="lazy"><figcaption>Apparel</figcaption></figure>
+        <figure><img src="assets/img/pidsumky.webp" alt="UTACTIC medical pouch" loading="lazy"><figcaption>Pouches</figcaption></figure>
+        <figure><img src="assets/img/bronezahyst.webp" alt="UTACTIC body armor and helmet cover" loading="lazy"><figcaption>Body armor</figcaption></figure>
+        <figure><img src="assets/img/med.webp" alt="UTACTIC medical backpack" loading="lazy"><figcaption>Medical</figcaption></figure>
+        <figure><img src="assets/img/rukzaky.webp" alt="UTACTIC backpack" loading="lazy"><figcaption>Backpacks and bags</figcaption></figure>
+        <figure><img src="assets/img/dronu.webp" alt="UTACTIC drone bag with an FPV drone" loading="lazy"><figcaption>For drones</figcaption></figure>
+      </div>
     </div>
-    <div class="charts-grid" id="charts-grid">
+  </section>
 
-      <div class="mccard fade-up">
-        <div class="mccard-top"><span class="mccard-name">Chest</span><span class="mccard-badge">+12% ↑</span></div>
-        <svg class="mcsvg" viewBox="0 0 260 60" preserveAspectRatio="none">
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,48 L26,44 L52,40 L78,36 L104,32 L130,27 L156,22 L182,18 L208,14 L234,10 L260,8 L260,60 L0,60Z" fill="url(#g1)"/>
-          <path d="M0,48 L26,44 L52,40 L78,36 L104,32 L130,27 L156,22 L182,18 L208,14 L234,10 L260,8" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M0,50 L260,46" fill="none" stroke="#ff9500" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-        </svg>
-        <div class="mccard-stats">
-          <div class="mcs"><span class="mcs-label">Current</span><span class="mcs-val g">92 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Target</span><span class="mcs-val">100 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Sessions</span><span class="mcs-val">38/52</span></div>
-        </div>
+  <section class="block stone">
+    <div class="wrap">
+      <div class="head">
+        <h2>Who we work with</h2>
+        <p>Businesses that sell professional gear to their customers. Tell us how you sell and where, and we will find the right format.</p>
       </div>
-
-      <div class="mccard fade-up">
-        <div class="mccard-top"><span class="mccard-name">Back</span><span class="mccard-badge">+18% ↑</span></div>
-        <svg class="mcsvg" viewBox="0 0 260 60" preserveAspectRatio="none">
-          <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,52 L26,47 L52,43 L78,38 L104,30 L130,24 L156,20 L182,16 L208,12 L234,9 L260,6 L260,60 L0,60Z" fill="url(#g2)"/>
-          <path d="M0,52 L26,47 L52,43 L78,38 L104,30 L130,24 L156,20 L182,16 L208,12 L234,9 L260,6" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M0,50 L260,45" fill="none" stroke="#ff9500" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-        </svg>
-        <div class="mccard-stats">
-          <div class="mcs"><span class="mcs-label">Current</span><span class="mcs-val g">118 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Target</span><span class="mcs-val">130 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Sessions</span><span class="mcs-val">40/52</span></div>
-        </div>
-      </div>
-
-      <div class="mccard fade-up">
-        <div class="mccard-top"><span class="mccard-name">Legs</span><span class="mccard-badge">+22% ↑</span></div>
-        <svg class="mcsvg" viewBox="0 0 260 60" preserveAspectRatio="none">
-          <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,54 L26,49 L52,44 L78,37 L104,28 L130,22 L156,17 L182,13 L208,9 L234,7 L260,5 L260,60 L0,60Z" fill="url(#g3)"/>
-          <path d="M0,54 L26,49 L52,44 L78,37 L104,28 L130,22 L156,17 L182,13 L208,9 L234,7 L260,5" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M0,52 L260,44" fill="none" stroke="#ff9500" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-        </svg>
-        <div class="mccard-stats">
-          <div class="mcs"><span class="mcs-label">Current</span><span class="mcs-val g">140 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Target</span><span class="mcs-val">160 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Sessions</span><span class="mcs-val">42/52</span></div>
-        </div>
-      </div>
-
-      <div class="mccard fade-up">
-        <div class="mccard-top"><span class="mccard-name">Shoulders</span><span class="mccard-badge warn">+4% →</span></div>
-        <svg class="mcsvg" viewBox="0 0 260 60" preserveAspectRatio="none">
-          <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff9500" stop-opacity="0.2"/><stop offset="100%" stop-color="#ff9500" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,40 L26,38 L52,37 L78,38 L104,36 L130,37 L156,35 L182,36 L208,34 L234,35 L260,33 L260,60 L0,60Z" fill="url(#g4)"/>
-          <path d="M0,40 L26,38 L52,37 L78,38 L104,36 L130,37 L156,35 L182,36 L208,34 L234,35 L260,33" fill="none" stroke="#ff9500" stroke-width="2" stroke-linecap="round"/>
-          <path d="M0,36 L260,32" fill="none" stroke="#ff9500" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
-        </svg>
-        <div class="mccard-stats">
-          <div class="mcs"><span class="mcs-label">Current</span><span class="mcs-val" style="color:#ff9500">46 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Target</span><span class="mcs-val">55 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Sessions</span><span class="mcs-val">32/52</span></div>
-        </div>
-      </div>
-
-      <div class="mccard fade-up">
-        <div class="mccard-top"><span class="mccard-name">Arms</span><span class="mccard-badge">+9% ↑</span></div>
-        <svg class="mcsvg" viewBox="0 0 260 60" preserveAspectRatio="none">
-          <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,50 L26,46 L52,44 L78,41 L104,38 L130,34 L156,30 L182,26 L208,23 L234,20 L260,17 L260,60 L0,60Z" fill="url(#g5)"/>
-          <path d="M0,50 L26,46 L52,44 L78,41 L104,38 L130,34 L156,30 L182,26 L208,23 L234,20 L260,17" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M0,48 L260,42" fill="none" stroke="#ff9500" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-        </svg>
-        <div class="mccard-stats">
-          <div class="mcs"><span class="mcs-label">Current</span><span class="mcs-val g">38 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Target</span><span class="mcs-val">44 kg</span></div>
-          <div class="mcs"><span class="mcs-label">Sessions</span><span class="mcs-val">36/52</span></div>
-        </div>
-      </div>
-
-      <div class="mccard fade-up">
-        <div class="mccard-top"><span class="mccard-name">Core</span><span class="mccard-badge">+15% ↑</span></div>
-        <svg class="mcsvg" viewBox="0 0 260 60" preserveAspectRatio="none">
-          <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,55 L26,50 L52,46 L78,40 L104,34 L130,28 L156,23 L182,18 L208,14 L234,11 L260,8 L260,60 L0,60Z" fill="url(#g6)"/>
-          <path d="M0,55 L26,50 L52,46 L78,40 L104,34 L130,28 L156,23 L182,18 L208,14 L234,11 L260,8" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M0,53 L260,44" fill="none" stroke="#ff9500" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-        </svg>
-        <div class="mccard-stats">
-          <div class="mcs"><span class="mcs-label">Current</span><span class="mcs-val g">82 reps</span></div>
-          <div class="mcs"><span class="mcs-label">Target</span><span class="mcs-val">100 reps</span></div>
-          <div class="mcs"><span class="mcs-label">Sessions</span><span class="mcs-val">44/52</span></div>
-        </div>
-      </div>
-
+      <ul class="who">
+        <li>Tactical stores</li>
+        <li>Outdoor and gear retailers</li>
+        <li>Distributors</li>
+        <li>Specialised suppliers</li>
+      </ul>
     </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px;font-size:12px;color:var(--muted)">
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:20px;height:2px;background:#00d4ff;border-radius:1px"></span>Actual weight</span>
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:20px;height:2px;background:#ff9500;border-radius:1px;border:none;background:repeating-linear-gradient(90deg,#ff9500 0,#ff9500 4px,transparent 4px,transparent 7px)"></span>Target</span>
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;background:#00d4ff;border-radius:2px"></span>On track</span>
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;background:#ff9500;border-radius:2px"></span>Needs attention</span>
+  </section>
+
+  <section class="block dark">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works</h2>
+        <p>We review every application individually and reply by email.</p>
+      </div>
+      <ol class="steps" style="--n:4">
+        <li><h3>Apply</h3><p>Fill in the form below with your company details and the products you are interested in.</p></li>
+        <li><h3>Review</h3><p>Our team checks your market, sales channels and whether your country already has an exclusive partner.</p></li>
+        <li><h3>Terms and onboarding</h3><p>We agree on pricing, volumes and delivery, and send you product content for your store.</p></li>
+        <li><h3>Start working</h3><p>You place the first order and get a dedicated manager for further cooperation.</p></li>
+      </ol>
     </div>
-  </div>
-</section>
-<!-- BUNDLE UPSELL -->
-<section id="bundle" style="padding:100px 0;border-top:1px solid var(--border);position:relative;z-index:1">
-  <div class="wrap">
-    <div class="bundle-box fade-up">
-      <div class="bundle-inner">
-        <div class="bundle-left">
-          <span class="sec-label">The Complete System</span>
-          <h2 style="font-size:clamp(32px,4vw,52px);margin-bottom:16px">The Engine<br>Needs <span class="g">Fuel</span></h2>
-          <p style="font-size:15px;color:var(--muted2);line-height:1.75;max-width:380px;margin-bottom:28px">Tracking your lifts forces muscle adaptation. But without a precise caloric surplus, your body has no material to build that muscle. The TANK Protocol is the mathematical blueprint to engineer 1000+ clean liquid calories in 60 seconds. Zero cooking. Zero force-feeding.</p>
-          <a href="#" class="btn-primary" data-buy>Get Both — $48 &nbsp;<s style="font-size:12px;opacity:.6">$68</s></a>
+  </section>
+
+  <section class="block">
+    <div class="wrap markets">
+      <h2>One partner per market</h2>
+      <div>
+        <p>In some countries we work with an exclusive representative, and in some with partners for a single product direction, for example drone equipment only.</p>
+        <p>If your country is already covered, we will let you know and connect you with our current partner. If you are interested in one direction only, choose it in the form.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block stone" id="apply-dealers">
+    <div class="wrap form-wrap">
+      <div class="form-side">
+        <h2>Dealer application</h2>
+        <p>Tell us about your business and the products you want to sell. We review every application and reply by email.</p>
+        <div class="contact">
+          <div>Wholesale and corporate orders<br><a href="tel:+380688631570">+38 068 863 15 70</a></div>
+          <div><a href="mailto:info@utactic.com">info@utactic.com</a></div>
         </div>
-        <div class="bundle-right">
-          <div class="bundle-product">
-            <div class="bp-icon">⚡</div>
-            <div class="bp-name">Training Tracker</div>
-            <div class="bp-sub">52-Week Dashboard</div>
-            <div class="bp-price">$19</div>
+      </div>
+      <form data-form="Dealer application" novalidate>
+        <div class="field"><label for="d-company">Company name</label><input id="d-company" name="company" required autocomplete="organization"></div>
+        <div class="field"><label for="d-country">Country</label><input id="d-country" name="country" required autocomplete="country-name"></div>
+        <div class="field"><label for="d-site">Website or social media</label><input id="d-site" name="website" required placeholder="https://"></div>
+        <div class="field"><label for="d-type">Type of business</label>
+          <select id="d-type" name="business_type" required>
+            <option value="">Choose one</option>
+            <option>Tactical store</option>
+            <option>Outdoor or gear retailer</option>
+            <option>Distributor</option>
+            <option>Specialised supplier</option>
+            <option>Online store only</option>
+            <option>Other</option>
+          </select></div>
+        <div class="field"><label for="d-markets">Countries you sell to</label><input id="d-markets" name="markets" required placeholder="For example: Germany, Austria"></div>
+        <div class="field"><label for="d-brands">Brands you currently sell <span class="opt">(optional)</span></label><input id="d-brands" name="current_brands"></div>
+        <div class="field full"><label for="d-volume">Estimated purchase volume per year</label>
+          <select id="d-volume" name="volume" required>
+            <option value="">Choose a range</option>
+            <option>Up to €10,000</option>
+            <option>€10,000–50,000</option>
+            <option>€50,000–150,000</option>
+            <option>More than €150,000</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <fieldset class="field full">
+          <legend class="legend">Product directions you are interested in</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="directions" value="Full range"> Full range</label>
+            <label><input type="checkbox" name="directions" value="Apparel"> Apparel</label>
+            <label><input type="checkbox" name="directions" value="Pouches"> Pouches</label>
+            <label><input type="checkbox" name="directions" value="Body armor"> Body armor</label>
+            <label><input type="checkbox" name="directions" value="Medical"> Medical</label>
+            <label><input type="checkbox" name="directions" value="Belts and load bearing"> Belts and load bearing</label>
+            <label><input type="checkbox" name="directions" value="Backpacks and bags"> Backpacks and bags</label>
+            <label><input type="checkbox" name="directions" value="Drone equipment"> Drone equipment</label>
+            <label><input type="checkbox" name="directions" value="Sniping"> Sniping</label>
           </div>
-          <div class="bundle-plus">+</div>
-          <div class="bundle-product">
-            <div class="bp-icon">🧪</div>
-            <div class="bp-name">Tank Protocol</div>
-            <div class="bp-sub">Liquid Calorie System</div>
-            <div class="bp-price">$29</div>
-          </div>
-          <div class="bundle-total-row">
-            <div class="bt-label">Bundle price</div>
-            <div class="bt-val">$48</div>
-            <div class="bt-save">You save $20 vs buying separately</div>
-          </div>
-        </div>
+        </fieldset>
+        <div class="field"><label for="d-name">Your name</label><input id="d-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="d-role">Position <span class="opt">(optional)</span></label><input id="d-role" name="position" autocomplete="organization-title"></div>
+        <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="d-phone">Phone or WhatsApp</label><input id="d-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field full"><label for="d-msg">Anything else we should know <span class="opt">(optional)</span></label><textarea id="d-msg" name="message"></textarea></div>
+        <label class="consent"><input type="checkbox" name="consent" required> I agree that UTACTIC will store these details to process my application and contact me about it.</label>
+        <div class="submit-row"><button class="btn" type="submit">Send application</button><p class="status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= GOV ======================= -->
+<div role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <h2>Who we work with</h2>
+        <p>Exclusive orders for state structures and organisations that equip their own people.</p>
+      </div>
+      <ul class="who">
+        <li>Military and SOF</li>
+        <li>Law enforcement</li>
+        <li>Government agencies</li>
+        <li>Coast guard</li>
+        <li>Fire and rescue</li>
+        <li>EMS and medical</li>
+        <li>Security contractors</li>
+        <li>Private security</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block stone">
+    <div class="wrap">
+      <div class="head">
+        <h2>What we can provide</h2>
+        <p>From products in our catalogue to equipment developed for your unit. Each level includes everything before it.</p>
+      </div>
+      <div class="ladder">
+        <div><span class="lvl">Catalogue products</span><h3>Bulk procurement</h3><p>Serial equipment from our range in the quantities your organisation needs.</p></div>
+        <div><span class="lvl">Your kit</span><h3>Custom configuration</h3><p>We assemble kits to your specification: which pouches, panels and accessories go together.</p></div>
+        <div><span class="lvl">Our product, your changes</span><h3>Product modification</h3><p>We adapt existing products: materials, colour, MOLLE layout, size range, marking.</p></div>
+        <div><span class="lvl">Built from scratch</span><h3>Custom development</h3><p>Our engineers design new equipment for your task, from prototype to serial production.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="results">
-  <div class="wrap">
-    <div class="tc fade-up">
-      <span class="sec-label">From People Who Use It</span>
-      <h2>Real Data<br><span class="g">Real Progress</span></h2>
-      <p class="sub c">People who started tracking — and couldn't go back to guessing.</p>
-    </div>
-  </div>
-  <div class="carousel-wrap">
-    <div class="carousel-track results-grid" id="carousel-track">
-      <div class="res-card"><div class="stars">★★★★★</div><p class="res-quote">"I'd been training for 2 years and had no idea my bench was stuck at the same weight for 4 months. The chart made it impossible to ignore. Fixed my program in week 1 of using this."</p><div class="res-author"><div class="res-avatar" style="background:#00d4ff">A</div><div class="res-author-info"><span class="res-name">Alex M.</span><span class="res-tag">Training 2 years · bench stalled 4 months, fixed in 2 weeks</span></div></div></div>
-      <div class="res-card"><div class="stars">★★★★☆</div><p class="res-quote">"Started on week 1 of lifting. Watching the volume chart go up every week is genuinely motivating. I train more consistently now just because I want to see the number go up."</p><div class="res-author"><div class="res-avatar" style="background:#60a5fa">S</div><div class="res-author-info"><span class="res-name">Sam K.</span><span class="res-tag">Complete beginner · 14 weeks in, zero missed sessions</span></div></div></div>
-      <div class="res-card"><div class="stars">★★★★★</div><p class="res-quote">"The consistency percentage is brutal and I love it. I thought I trained 4 days a week. Tracker showed me I averaged 2.8. That number changed my behavior more than any motivation ever did."</p><div class="res-author"><div class="res-avatar" style="background:#a78bfa">J</div><div class="res-author-info"><span class="res-name">James R.</span><span class="res-tag">Intermediate · consistency was the issue, not effort</span></div></div></div>
-      <div class="res-card"><div class="stars">★★★★★</div><p class="res-quote">"Tried 3 different apps before this. None showed me trends the way a chart does. This does more than apps that cost $15/month. One-time $19 was a no-brainer."</p><div class="res-author"><div class="res-avatar" style="background:#34d399">M</div><div class="res-author-info"><span class="res-name">Mike T.</span><span class="res-tag">Switched from 3 apps · using this for 6 months</span></div></div></div>
-      <div class="res-card"><div class="stars">★★★★☆</div><p class="res-quote">"I coach 8 clients and recommended this to all of them. Seeing their PR trends week by week changes how we program together. The target vs actual column is the most useful thing in here."</p><div class="res-author"><div class="res-avatar" style="background:#fb923c">C</div><div class="res-author-info"><span class="res-name">Chris D.</span><span class="res-tag">Personal trainer · recommended to all 8 clients</span></div></div></div>
-      <div class="res-card"><div class="stars">★★★★★</div><p class="res-quote">"I'm a complete beginner and was nervous this would be complex. It's not. Logging takes 3 minutes after training. Watching my numbers go up week after week is the best feeling."</p><div class="res-author"><div class="res-avatar" style="background:#f97316">L</div><div class="res-author-info"><span class="res-name">Laura B.</span><span class="res-tag">Complete beginner · 8 weeks in, still going</span></div></div></div>
-    </div>
-    <div class="carousel-dots" id="carousel-dots"></div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="tc fade-up"><span class="sec-label">FAQ</span><h2>Frequently <span class="g">Asked</span></h2></div>
-    <div class="faq-list">
-      <div class="faq-item"><button class="faq-q">Does this work for beginners?<span class="faq-chevron">▾</span></button><div class="faq-a">Yes — starting from day one is actually the best way. You'll have 52 weeks of data from the very beginning. Watching your numbers grow from week 1 is motivating in a way nothing else matches.</div></div>
-      <div class="faq-item"><button class="faq-q">Why not just use a notes app?<span class="faq-chevron">▾</span></button><div class="faq-a">A notes app stores data. This analyzes it. It automatically calculates volume trends, PR progression, consistency rates, and builds charts — so you see patterns instead of just numbers. That's the difference between logging and understanding your training.</div></div>
-      <div class="faq-item"><button class="faq-q">Does it work with my current program?<span class="faq-chevron">▾</span></button><div class="faq-a">Yes. Works with any program — Push/Pull/Legs, Upper/Lower, Full Body, 5/3/1, or anything custom. You input your exercises, sets, reps, weights. The dashboard does the rest.</div></div>
-      <div class="faq-item"><button class="faq-q">Do I need The Tank Protocol to use this?<span class="faq-chevron">▾</span></button><div class="faq-a">No. The Tracker is completely standalone. That said, running The Tank Protocol alongside this gives you the full picture — nutrition data from the Protocol, training data from the Tracker. Both together is how you know everything is working.</div></div>
-      <div class="faq-item"><button class="faq-q">How long does logging take?<span class="faq-chevron">▾</span></button><div class="faq-a">2–3 minutes after each session. The logging sheet is built for speed — enter weight, sets, reps. That's it. The dashboard updates automatically.</div></div>
-      <div class="faq-item"><button class="faq-q">What format do I get?<span class="faq-chevron">▾</span></button><div class="faq-a">Google Sheets file, delivered instantly after purchase. Make a copy to your own Drive and it's yours forever. Also works in Excel.</div></div>
-      <div class="faq-item"><button class="faq-q">Is this a subscription?<span class="faq-chevron">▾</span></button><div class="faq-a">No. One-time $19. You own it permanently. No renewals, no monthly fees.</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="cta">
-  <div class="wrap">
-    <div class="cta-box fade-up">
-      <div class="cta-inner">
-        <span class="sec-label">One-Time · No Subscription</span>
-        <h2>Deploy the TANK<br><span class="g">Architecture Today</span></h2>
-        <p>52 weeks. Every set. Every PR. Every trend. Built with professional athletes — available to anyone who trains seriously.</p>
-        <div class="price-anchor">
-          <span class="price-old">$45</span>
-          <span class="price-new" id="cta-price">$19</span>
-          <span class="price-label">one time</span>
-        </div>
-        <!-- ORDER BUMP -->
-        <div class="order-bump" id="order-bump">
-          <label class="bump-label">
-            <input type="checkbox" id="bump-check" onchange="toggleBump(this)">
-            <div class="bump-text">
-              <span class="bump-title">ADD THE TANK PROTOCOL <span class="bump-plus">+$29</span></span>
-              <span class="bump-desc">Yes — I want the liquid calorie blueprint to maximize my surplus. Normal price $49. Bundle it now and save $20.</span>
-            </div>
-          </label>
-        </div>
-        <a href="#" class="btn-large" id="cta-btn" data-buy>Secure My System — $19</a>
-        <p class="cta-note">One-time payment<span>·</span>Instant delivery<span>·</span>Google Sheets + Excel<span>·</span>No subscription</p>
+  <section class="block">
+    <div class="wrap config">
+      <h2>Built around your requirements</h2>
+      <div>
+        <ul>
+          <li>Kit composition</li>
+          <li>MOLLE configuration</li>
+          <li>Materials</li>
+          <li>Colour and camouflage pattern</li>
+          <li>Marking and insignia</li>
+          <li>Size range</li>
+        </ul>
+        <p class="note">Not just a catalogue to choose from. Tell us what your people do, and we will propose the configuration.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="block dark">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works</h2>
+        <p>One manager stays with your order from the first request to delivery.</p>
+      </div>
+      <ol class="steps" style="--n:5">
+        <li><h3>Requirement</h3><p>You send the task, quantity and timeline through the form below.</p></li>
+        <li><h3>Consultation</h3><p>We discuss use cases, standards and the documents you need.</p></li>
+        <li><h3>Configuration or development</h3><p>We prepare the specification and samples for approval.</p></li>
+        <li><h3>Production</h3><p>We manufacture the order at our own facility in Ukraine.</p></li>
+        <li><h3>Delivery</h3><p>We ship to your organisation and agree the delivery terms in advance.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block stone" id="apply-gov">
+    <div class="wrap form-wrap">
+      <div class="form-side">
+        <h2>Request a quote</h2>
+        <p>Describe what you need as specifically as you can. A manager will contact you to clarify the details.</p>
+        <div class="contact">
+          <div>Wholesale and corporate orders<br><a href="tel:+380688631570">+38 068 863 15 70</a></div>
+          <div><a href="mailto:info@utactic.com">info@utactic.com</a></div>
+        </div>
+      </div>
+      <form data-form="Government quote request" novalidate>
+        <div class="field"><label for="g-org">Organisation</label><input id="g-org" name="organisation" required autocomplete="organization"></div>
+        <div class="field"><label for="g-country">Country</label><input id="g-country" name="country" required autocomplete="country-name"></div>
+        <div class="field full"><label for="g-type">Organisation type</label>
+          <select id="g-type" name="organisation_type" required>
+            <option value="">Choose one</option>
+            <option>Military or SOF</option>
+            <option>Law enforcement</option>
+            <option>Government agency</option>
+            <option>Coast guard</option>
+            <option>Fire and rescue</option>
+            <option>EMS or medical</option>
+            <option>Security contractor or private security</option>
+            <option>Other</option>
+          </select></div>
+        <div class="field full"><label for="g-products">Products needed</label><input id="g-products" name="products" required placeholder="For example: plate carriers, medical pouches, drone backpacks"></div>
+        <div class="field"><label for="g-qty">Quantity</label><input id="g-qty" name="quantity" required placeholder="Units or kits"></div>
+        <div class="field"><label for="g-when">Needed by <span class="opt">(optional)</span></label><input id="g-when" name="deadline" placeholder="Month and year"></div>
+        <div class="field full"><label for="g-custom">Customisation</label>
+          <select id="g-custom" name="customisation" required>
+            <option value="">Choose one</option>
+            <option>Catalogue products as they are</option>
+            <option>Custom configuration of kits</option>
+            <option>Modification of existing products</option>
+            <option>Development of a new product</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div class="field full"><label for="g-req">Requirements</label><textarea id="g-req" name="requirements" required placeholder="Use case, standards, colour or pattern, marking, documents you need"></textarea></div>
+        <div class="field"><label for="g-name">Contact person</label><input id="g-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="g-role">Position <span class="opt">(optional)</span></label><input id="g-role" name="position" autocomplete="organization-title"></div>
+        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="g-phone">Phone</label><input id="g-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <label class="consent"><input type="checkbox" name="consent" required> I agree that UTACTIC will store these details to process my request and contact me about it.</label>
+        <div class="submit-row"><button class="btn" type="submit">Request a quote</button><p class="status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
 
 <footer>
-  <a href="#" style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.1em;color:var(--white);text-decoration:none">TANK<span style="color:var(--accent)">.</span>COMPANY</a>
-  <div class="footer-links">
-    <a href="#problems">The Problem</a>
-    <a href="#inside">What's Inside</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://www.instagram.com/tank_company" target="_blank" class="insta-link">
-      <svg class="insta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram
-    </a>
-    <a href="#" data-buy>Get It →</a>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="assets/logo-white.svg" alt="UTACTIC" width="135" height="26"><div>Ukrainian manufacturer of tactical gear and apparel. Equipment for those who know.</div></div>
+      <div><h4>Contacts</h4>
+        <div>Wholesale and corporate orders<br><a href="tel:+380688631570">+38 068 863 15 70</a></div>
+        <div><a href="mailto:info@utactic.com">info@utactic.com</a></div>
+        <div><a href="https://t.me/utactic">Telegram</a></div>
+      </div>
+      <div><h4>Showroom</h4>
+        <div>Kyiv, Heorhiia Kirpy St, 2B</div>
+        <div>Mon–Fri 10:00–19:00<br>Sat–Sun 10:00–18:00</div>
+      </div>
+      <div><h4>Partners</h4>
+        <div><a href="#dealers" data-go="dealers">Dealers</a></div>
+        <div><a href="#gov" data-go="gov">Government sales</a></div>
+        <div><a href="https://utactic.com/en/">Online store</a></div>
+      </div>
+    </div>
+    <div class="small">© UTACTIC</div>
   </div>
-  <span>© 2025 TANK Company</span>
 </footer>
 
 <script>
-(function(){
-  const c=document.getElementById('web-canvas'),ctx=c.getContext('2d');
-  let W,H,nodes;const mouse={x:-999,y:-999},N=90,CD=150,MD=200;
-  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
-  function init(){nodes=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.4+.4}))}
-  function tick(){
-    ctx.clearRect(0,0,W,H);
-    nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;});
-    for(let i=0;i<nodes.length;i++){
-      for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<CD){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(0,212,255,${(1-d/CD)*.25})`;ctx.lineWidth=.6;ctx.stroke();}}
-      const mdx=nodes[i].x-mouse.x,mdy=nodes[i].y-mouse.y,md=Math.sqrt(mdx*mdx+mdy*mdy);
-      if(md<MD){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(mouse.x,mouse.y);ctx.strokeStyle=`rgba(0,212,255,${(1-md/MD)*.5})`;ctx.lineWidth=.9;ctx.stroke();}
-      ctx.beginPath();ctx.arc(nodes[i].x,nodes[i].y,nodes[i].r,0,Math.PI*2);ctx.fillStyle='rgba(0,212,255,.4)';ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  }
-  window.addEventListener('resize',resize);window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
-  resize();init();tick();
-})();
+/*
+  Where applications go.
+  Paste a webhook URL here (Make.com, Zapier, Formspree, your CRM). The form sends JSON by POST.
+  While it is empty, the form opens the visitor's email app with the filled-in application to info@utactic.com.
+*/
+const FORM_ENDPOINT = '';
+const FALLBACK_EMAIL = 'info@utactic.com';
 
-window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',scrollY>40);});
-
-(function(){
-  const cl=document.getElementById('chart-line'),ca=document.getElementById('chart-area');
-  const vv=document.getElementById('val-volume'),vu=document.getElementById('val-vu');
-  const vp=document.getElementById('val-pr'),vpu=document.getElementById('val-pu');
-  const wl=document.getElementById('dash-week-label');
-  const bars=[{f:document.getElementById('b-chest'),p:document.getElementById('p-chest'),v:82},{f:document.getElementById('b-back'),p:document.getElementById('p-back'),v:74},{f:document.getElementById('b-legs'),p:document.getElementById('p-legs'),v:91}];
-  const pts=[];let base=35;
-  for(let i=0;i<=10;i++){base+=Math.random()*7+1;pts.push({x:i*38,y:80-Math.min(Math.max(base,15),75)});}
-  const line=pts.map((p,i)=>i===0?`M${p.x},${p.y}`:`L${p.x},${p.y}`).join(' ');
-  cl.setAttribute('d',line);
-  ca.setAttribute('d',line+` L${pts[pts.length-1].x},80 L0,80 Z`);
-  function run(){
-    setTimeout(()=>{wl.textContent='Week 8';},300);
-    setTimeout(()=>{vv.childNodes[0].textContent='12,840';vu.textContent='+8.3%';},600);
-    setTimeout(()=>{vp.childNodes[0].textContent='185lb';vpu.textContent='+5lb';},900);
-    bars.forEach((b,i)=>setTimeout(()=>{b.f.style.width=b.v+'%';b.p.textContent=b.v+'%';},1000+i*150));
-  }
-  setTimeout(run,500);
-  setInterval(()=>{
-    wl.textContent='Week 1';vv.childNodes[0].textContent='—';vu.textContent='';vp.childNodes[0].textContent='—';vpu.textContent='';
-    bars.forEach(b=>{b.f.style.width='0';b.p.textContent='0%';});
-    setTimeout(run,400);
-  },7000);
-})();
-
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;const siblings=[...el.parentElement.children].filter(c=>c.classList[0]===el.classList[0]);const idx=siblings.indexOf(el);setTimeout(()=>el.classList.add('vis'),idx*120);io.unobserve(el);});
-},{threshold:.1});
-document.querySelectorAll('.prob-card,.inside-card,.res-card,.mccard,.fade-up').forEach(el=>io.observe(el));
-
-document.querySelectorAll('.faq-q').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');const open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');});});
-
-(function(){
-  const track=document.getElementById('carousel-track'),dotsWrap=document.getElementById('carousel-dots');
-  if(!track||!dotsWrap)return;
-  const cards=[...track.querySelectorAll('.res-card')];let current=0,isMobile=window.innerWidth<=900;
-  cards.forEach((_,i)=>{const d=document.createElement('div');d.className='carousel-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsWrap.appendChild(d);});
-  function goTo(idx){if(idx>=cards.length)idx=0;if(idx<0)idx=cards.length-1;current=idx;if(!isMobile)return;const cardW=cards[0].offsetWidth+10;track.style.transform=`translateX(-${current*cardW}px)`;dotsWrap.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===current));}
-  let startX=0;
-  track.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
-  track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40){dx<0?goTo(current+1):goTo(current-1);}},{passive:true});
-  setInterval(()=>{if(!isMobile)return;goTo(current+1);},4000);
-  window.addEventListener('resize',()=>{isMobile=window.innerWidth<=900;if(!isMobile){track.style.transform='';dotsWrap.querySelectorAll('.carousel-dot').forEach(d=>d.classList.remove('active'));}else goTo(current);});
-})();
-
-document.querySelectorAll('.ic-icon').forEach(icon=>{const frames=icon.querySelectorAll('.icon-frame');if(frames.length<2)return;let cur=0;setInterval(()=>{frames[cur].classList.add('hidden');cur=(cur+1)%frames.length;frames[cur].classList.remove('hidden');},2000+Math.random()*1000);});
-
-function toggleBump(cb){
-  const btn=document.getElementById('cta-btn');
-  const price=document.getElementById('cta-price');
-  if(cb.checked){
-    price.textContent='$48';
-    btn.textContent='Secure My System — $48';
-  } else {
-    price.textContent='$19';
-    btn.textContent='Secure My System — $19';
-  }
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(name, focus) {
+  if (name !== 'dealers' && name !== 'gov') name = 'dealers';
+  tabs.forEach(t => {
+    const on = t.dataset.go === name;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    if (on && focus) t.focus();
+  });
+  document.getElementById('panel-dealers').hidden = name !== 'dealers';
+  document.getElementById('panel-gov').hidden = name !== 'gov';
+  document.querySelectorAll('[data-hero]').forEach(el => el.hidden = el.dataset.hero !== name);
+  if (location.hash.slice(1) !== name && !location.hash.startsWith('#apply')) history.replaceState(null, '', '#' + name);
 }
+document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+  e.preventDefault();
+  show(el.dataset.go);
+  if (el.closest('nav, footer')) document.querySelector('.hero').scrollIntoView();
+}));
+document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  show(tabs[(cur + 1) % tabs.length].dataset.go, true);
+});
+const h = location.hash.slice(1);
+show(h === 'apply-gov' ? 'gov' : h === 'apply-dealers' ? 'dealers' : h);
+window.addEventListener('hashchange', () => {
+  const k = location.hash.slice(1);
+  if (k === 'dealers' || k === 'gov') show(k);
+});
 
-const GUMROAD_URL='https://tankcompany.gumroad.com/l/TrainingTracker';
-document.querySelectorAll('[data-buy]').forEach(btn=>{btn.addEventListener('click',function(e){e.preventDefault();window.open(GUMROAD_URL+'?wanted=true','_blank','width=760,height=620,left='+(screen.width/2-380)+',top='+(screen.height/2-310)+',resizable=yes,scrollbars=yes');});});
+document.querySelectorAll('form[data-form]').forEach(form => {
+  const status = form.querySelector('.status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'status';
+    if (!form.checkValidity()) {
+      const bad = form.querySelector(':invalid');
+      status.textContent = 'Fill in the highlighted fields to send the form.';
+      status.classList.add('err');
+      bad.focus();
+      return;
+    }
+    const fd = new FormData(form);
+    const data = { form: form.dataset.form, page: location.href, sent_at: new Date().toISOString() };
+    for (const [k, v] of fd.entries()) data[k] = data[k] && k === 'directions' ? data[k] + ', ' + v : v;
+    const btn = form.querySelector('button[type="submit"]');
+    if (FORM_ENDPOINT) {
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        status.textContent = 'Sent. We will reply to the email you entered.';
+        status.classList.add('ok');
+      } catch (err) {
+        status.textContent = 'The form could not be sent. Email us at ' + FALLBACK_EMAIL + ' or call +38 068 863 15 70.';
+        status.classList.add('err');
+      } finally { btn.disabled = false; }
+    } else {
+      const body = Object.entries(data).filter(([k]) => k !== 'consent').map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v).join('\n');
+      location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent(data.form + ' — ' + (data.company || data.organisation || '')) + '&body=' + encodeURIComponent(body);
+      status.textContent = 'Your email app opened with the filled-in form. Send the email to complete your application.';
+      status.classList.add('ok');
+    }
+  });
+});
 </script>
 </body>
 </html>
