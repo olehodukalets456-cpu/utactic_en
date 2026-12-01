@@ -539,11 +539,15 @@ document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
   const cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
   show(tabs[(cur + 1) % tabs.length].dataset.go, true);
 });
-const h = location.hash.slice(1);
-show(h === 'apply-gov' ? 'gov' : h === 'apply-dealers' ? 'dealers' : h);
-window.addEventListener('hashchange', () => {
+const tabFromHash = () => {
   const k = location.hash.slice(1);
-  if (k === 'dealers' || k === 'gov') show(k);
+  return k === 'apply-gov' ? 'gov' : k === 'apply-dealers' ? 'dealers' : k;
+};
+show(tabFromHash());
+window.addEventListener('hashchange', () => {
+  show(tabFromHash());
+  const t = document.getElementById(location.hash.slice(1));
+  if (t && location.hash.startsWith('#apply')) t.scrollIntoView();
 });
 
 document.querySelectorAll('form[data-form]').forEach(form => {
